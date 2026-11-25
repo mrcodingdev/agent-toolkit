@@ -1,61 +1,46 @@
 # agent-toolkit
 
-Hub privado de skills para projetos novos no Codex e no Claude Code. O [catálogo](catalog.json) registra 26 skills com suas origens e hashes. São 25 distribuídas em seis kits e uma opção de n8n no [contexto MrStock](profiles/contexts/mrstock.json).
+Hub privado com [26 skills](catalog.json) para Codex e Claude Code. São 25 em seis kits e uma opção de n8n no contexto MrStock.
 
-## Comece pelo Núcleo
+## Instale ou atualize em um projeto
 
-1. Abra o PowerShell 7.2+ na raiz do hub. Escolha um projeto existente e o perfil [Codex](profiles/padrao-codex.json) ou [Claude Code](profiles/padrao-claude.json).
-2. Simule com o comando abaixo. Se houver bloqueios, confira os caminhos em `homonyms` e os estados em `entries`. A simulação não escreve no projeto.
-3. Em um projeto novo com os quatro destinos ausentes, copie as pastas inteiras conforme o plano. Assim os arquivos de referência e licença acompanham as skills. Abra um novo chat no cliente, confira a lista de skills e experimente `$search-first` no Codex ou `/search-first` no Claude Code.
-
-```powershell
-$perfil = 'padrao-codex' # ou padrao-claude
-$projeto = 'C:/projetos/meu-projeto'
-$plano = .\scripts\Sync-Hub.ps1 -Profile $perfil -TargetRoot $projeto -AsJson | ConvertFrom-Json
-$plano.entries | Select-Object id,source_status,destination_status,destination
-$plano.homonyms
-```
-
-Para fazer **a primeira cópia manual**, revise o plano e rode o bloco abaixo no mesmo PowerShell. Use um projeto vazio, encerrando antes o cliente que possa alterar o destino. O marcador guarda os hashes originais e permite que o dry-run detecte alterações posteriores. Edite as fontes no hub.
+1. Abra o PowerShell 7.2+ na raiz do hub. Use o caminho absoluto de um projeto existente.
+2. Rode a simulação. Veja quais skills entram e se há arquivos locais ou homônimos bloqueando o plano.
+3. Se o plano estiver correto, rode com `-Apply`, leia o plano e digite `APLICAR`. Feche antes as ferramentas que possam editar o destino.
+4. Abra um chat novo no cliente. Teste `$search-first` no Codex ou `/search-first` no Claude Code.
 
 ```powershell
-if ($plano.status -ne 'simulated' -or $plano.entries.Count -ne 4 -or
-    @($plano.entries | Where-Object {
-        $_.type -ne 'skill' -or $_.source_status -ne 'present' -or
-        $_.destination_status -ne 'absent' -or (Test-Path -LiteralPath $_.destination)
-    }).Count) { throw 'Revise o plano. Esta cópia exige os quatro destinos vazios.' }
-foreach ($item in $plano.entries) {
-    $ErrorActionPreference = 'Stop'
-    $source = Split-Path -Parent $item.source
-    $destination = New-Item -ItemType Directory -Path $item.destination
-    Get-ChildItem -LiteralPath $source -Force | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $destination.FullName -Recurse
-    }
-    $files = @(Get-ChildItem -LiteralPath $source -Recurse -Force -File | ForEach-Object {
-        @{
-            path = [IO.Path]::GetRelativePath($source, $_.FullName).Replace('\','/')
-            sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
-        }
-    })
-    @{schema_version = 1; item_id = $item.id; files = $files} |
-        ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $item.marker -Encoding utf8
-}
+.\scripts\Sync-Hub.ps1 -Profile padrao-codex -TargetRoot 'C:/projetos/meu-projeto'
+.\scripts\Sync-Hub.ps1 -Profile padrao-codex -TargetRoot 'C:/projetos/meu-projeto' -Apply
 ```
 
-## Escolha outros kits
+Para Claude Code, troque o perfil para `padrao-claude`. O destino é `.agents/skills` no Codex e `.claude/skills` no Claude Code. Ao editar uma skill no hub, repita `-Apply` em cada projeto. Cópias intactas são atualizadas, cópias iguais são mantidas e cópias editadas ou sem marcador são bloqueadas. A seleção de kits não remove skills instaladas anteriormente. O modo padrão é somente leitura. `-AsJson` facilita a inspeção do plano.
 
-Use os manifestos em [kits/](kits/) para montar um perfil por projeto. As skills universais ficam em `.agents/skills` no Codex ou `.claude/skills` no Claude Code. O OfficeCLI precisa do executável `officecli`. O n8n só entra em um perfil MrStock com `-IncludeContextItems`. A skill usa parâmetros fornecidos pelo ambiente autorizado. Os agentes do catálogo ainda estão propostos.
+O script aplica pastas de skills e seus arquivos auxiliares. Os agentes propostos aparecem para consulta, sem cópia. O catálogo registra hashes das versões importadas. Cada marcador de destino registra o conteúdo efetivamente aplicado.
 
-## Resolva cópias duplicadas
+## Escolha os kits
 
-Antes de desligar qualquer cópia, registre o **arquivo antigo**, **qual pacote o substituirá** e **quais projetos perderão a cópia global**. Com a aprovação do usuário, no Codex inclua uma entrada por caminho em `~/.codex/config.toml` e reinicie o cliente. Use o caminho absoluto que apareceu em `homonyms`.
+Os perfis padrão selecionam o Núcleo. `-Kits` substitui a lista do perfil para aquela execução, por exemplo `-Kits nucleo,interface`. Use os mesmos kits na simulação e na aplicação.
 
-```toml
-[[skills.config]]
-path = "C:/Users/SEU-USUARIO/.agents/skills/SKILL-ANTIGA/SKILL.md"
-enabled = false
-```
+| Nome no comando | Para quê |
+|---|---|
+| `nucleo` | Especificação, diagnóstico, busca de soluções e coordenação |
+| `codigo` | Planejamento detalhado, implementação e revisão |
+| `dados` | Migrações SQL, consultas e revisão defensiva |
+| `interface` | Componentes, acessibilidade e movimento |
+| `texto` | Edição e pesquisa |
+| `documentos` | Word, PowerPoint, Excel e dashboards com o executável OfficeCLI |
 
-A cópia desabilitada fica no disco. Projetos sem uma cópia local podem deixar de oferecer aquela skill. Na CLI testada, duas homônimas habilitadas impediram que `$nome` selecionasse qualquer um dos dois corpos.
+O n8n só entra no plano com um perfil MrStock e `-IncludeContextItems`. URLs e identificadores operacionais ficam fora do hub.
 
-No Claude Code, a skill pessoal tem precedência sobre a de projeto. Para substituir o corpo, após aprovação mova **a pasta pessoal específica** para um arquivo fora de `~/.claude/skills` e reinicie. Confira também se o nome vem de plugin ou de uma configuração gerenciada. `disable-model-invocation` controla invocação automática e preserva a chamada manual. [Skills no Codex](https://learn.chatgpt.com/docs/build-skills) · [Precedência no Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+## Resolva duplicatas
+
+O plano mostra cada caminho conflitante. Para alterar perfis pessoais, primeiro confirme **qual arquivo será desligado**, **qual será seu substituto** e **quais projetos podem perder a cópia global**. Qualquer alteração requer aprovação.
+
+No Codex, a configuração `[[skills.config]]` do arquivo `~/.codex/config.toml` permite desabilitar pelo `path` exato do `SKILL.md` com `enabled = false`. Isso muda o carregamento do cliente, enquanto o dry-run continua sinalizando colisões encontradas em disco. Para liberar uma projeção bloqueada pelo arquivo, revise o arquivamento da cópia fora das raízes de descoberta. Na CLI testada, duas homônimas habilitadas impediram que `$nome` selecionasse um corpo.
+
+No Claude Code, a cópia pessoal tem precedência sobre a de projeto. Para trocar a versão, depois de aprovar o caminho, arquive a pasta pessoal específica fora de `~/.claude/skills`. Reinicie o cliente. [Skills no Codex](https://learn.chatgpt.com/docs/build-skills) · [Skills no Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+
+## Preserve o hub
+
+A fonte fica neste repositório local. Um espelho privado no GitHub depende da revisão do histórico, da confirmação do proprietário e da autorização para criar o remoto e publicar. [Revisão das quatro skills](docs/revisao-fidelidade.md)

@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-  Planeja a projeção de skills e agentes em um workspace, somente em leitura.
+  Simula a projeção. Com -Apply, instala ou atualiza skills após confirmação.
 .DESCRIPTION
   Uma pasta de skill gerenciada terá .agent-toolkit.generated.json no destino.
   Um agente gerenciado terá <arquivo do agente>.agent-toolkit.generated.json ao lado.
@@ -18,6 +18,8 @@ param(
     [Parameter(Mandatory)][string]$TargetRoot,
     [string[]]$AdditionalSkillRoot = @(),
     [switch]$IncludeContextItems,
+    [string[]]$Kits,
+    [switch]$Apply,
     [switch]$AsJson
 )
 
@@ -225,6 +227,129 @@ function Get-DestinationState([string]$Path, [string]$Marker, [string]$ItemId, [
     }
 }
 
+function Get-PackageReceipt([string]$Directory, [string]$Id) {
+    $source = Get-CheckedItem $Directory
+    if (-not $source -or -not $source.PSIsContainer) { throw "Pasta da skill ausente: $Id." }
+    $manifest = Get-CheckedItem (Join-SafeRelative $Directory 'SKILL.md')
+    if (-not $manifest -or $manifest.PSIsContainer -or (Get-FrontmatterName $manifest.FullName) -cne $Id) {
+        throw "SKILL.md incompatível com '$Id'."
+    }
+    $inventory = Get-DirectoryInventory $source
+    if ($inventory.Links.Count) { throw "A origem de '$Id' tem um ponto de reanálise." }
+    $files = @(
+        foreach ($file in ($inventory.Files | Sort-Object FullName)) {
+            $relative = [IO.Path]::GetRelativePath($Directory, $file.FullName).Replace('\', '/')
+            if ($relative -ieq $markerName) { throw "Marcador reservado na origem de '$Id'." }
+            [void](Join-SafeRelative $Directory $relative)
+            [ordered]@{ path = $relative; sha256 = (Get-FileHash -LiteralPath $file.FullName).Hash }
+        }
+    )
+    [ordered]@{ schema_version = 1; item_id = $Id; files = $files }
+}
+
+function Test-SameReceipt($Left, $Right) {
+    if ($Left['files'].Count -ne $Right['files'].Count) { return $false }
+    $index = @{}
+    foreach ($file in $Left['files']) { $index[$file['path']] = $file['sha256'] }
+    foreach ($file in $Right['files']) {
+        if ($index[$file['path']] -ine $file['sha256']) { return $false }
+    }
+    $true
+}
+
+function Assert-ApplyDestination($Entry) {
+    $current = Get-DestinationState $Entry.destination $Entry.marker $Entry.id 'skill'
+    if ($current.status -ne $Entry.destination_status) { throw "Destino mudou para '$($Entry.id)': $($current.status)." }
+    if ($Entry.previousMarkerHash -and
+        (Get-FileHash -LiteralPath $Entry.marker).Hash -ne $Entry.previousMarkerHash) {
+        throw "Marcador mudou para '$($Entry.id)'."
+    }
+}
+
+function Invoke-SkillProjection($Changes, [string]$Target, [string]$SkillRoot) {
+    $lockPath = Join-SafeRelative $Target '.agent-toolkit.apply.lock'
+    $stageName = '.agent-toolkit-stage-' + [guid]::NewGuid().ToString('N')
+    $stage = Join-SafeRelative $Target $stageName
+    $moved = [Collections.Generic.List[object]]::new()
+    $lock = [IO.File]::Open($lockPath, 'CreateNew', 'Write', 'None')
+    $keepStage = $false
+    try {
+        foreach ($change in $Changes) { Assert-ApplyDestination $change }
+        [void][IO.Directory]::CreateDirectory($stage)
+        foreach ($change in $Changes) {
+            $sourceDir = Split-Path -Parent $change.source
+            $newPath = Join-SafeRelative $stage "new/$($change.id)"
+            foreach ($file in $change.receipt.files) {
+                $sourceFile = Get-CheckedItem (Join-SafeRelative $sourceDir $file.path)
+                if (-not $sourceFile -or $sourceFile.PSIsContainer) { throw "Origem mudou para '$($change.id)'." }
+                $copy = Join-SafeRelative $newPath $file.path
+                [void][IO.Directory]::CreateDirectory((Split-Path -Parent $copy))
+                [IO.File]::Copy($sourceFile.FullName, $copy, $false)
+                if ((Get-FileHash -LiteralPath $copy).Hash -ne $file.sha256) {
+                    throw "Origem mudou para '$($change.id)'."
+                }
+            }
+            $marker = Join-SafeRelative $newPath $markerName
+            [IO.File]::WriteAllText($marker, ($change.receipt | ConvertTo-Json -Depth 6))
+        }
+        [void](Get-CheckedItem $SkillRoot)
+        [void][IO.Directory]::CreateDirectory($SkillRoot)
+        [void][IO.Directory]::CreateDirectory((Join-SafeRelative $stage 'previous'))
+        foreach ($change in $Changes) {
+            Assert-ApplyDestination $change
+            $entry = [pscustomobject]@{ change = $change; backup = $null; placed = $false }
+            $moved.Add($entry)
+            if ($change.destination_status -eq 'managed_clean') {
+                $backup = Join-SafeRelative $stage "previous/$($change.id)"
+                [IO.Directory]::Move($change.destination, $backup)
+                $entry.backup = $backup
+                $marker = Join-SafeRelative $backup $markerName
+                $old = Get-DestinationState $backup $marker $change.id 'skill'
+                if ($old.status -ne 'managed_clean' -or (Get-FileHash -LiteralPath $marker).Hash -ne $change.previousMarkerHash) {
+                    throw "A versão anterior de '$($change.id)' mudou durante a troca."
+                }
+            }
+            [IO.Directory]::Move((Join-SafeRelative $stage "new/$($change.id)"), $change.destination)
+            $entry.placed = $true
+        }
+    } catch {
+        for ($i = $moved.Count - 1; $i -ge 0; $i--) {
+            $entry = $moved[$i]
+            $change = $entry.change
+            try {
+                if ($entry.placed) {
+                    $state = Get-DestinationState $change.destination $change.marker $change.id 'skill'
+                    if ($state.status -ne 'managed_clean' -or
+                        -not (Test-SameReceipt $change.receipt (Read-JsonFile $change.marker))) {
+                        throw "Destino alterado durante a recuperação."
+                    }
+                    [IO.Directory]::Move($change.destination, (Join-SafeRelative $stage "new/$($change.id)"))
+                }
+                if ($entry.backup) { [IO.Directory]::Move($entry.backup, $change.destination) }
+            } catch {
+                $keepStage = $true
+                Write-Warning "Recuperação incompleta para '$($change.id)'. Arquivos de recuperação em '$stage'."
+            }
+        }
+        throw
+    } finally {
+        try {
+            $checkedStage = Get-CheckedItem $stage
+            if ($checkedStage -and -not $keepStage) {
+                if (-not $checkedStage.PSIsContainer -or
+                    -not (Split-Path -Parent $checkedStage.FullName).Equals($Target, $comparison) -or
+                    (Get-DirectoryInventory $checkedStage).Links.Count) {
+                    Write-Warning "Área temporária preservada para inspeção: '$stage'."
+                } else {
+                    [IO.Directory]::Delete($checkedStage.FullName, $true)
+                }
+            }
+        } finally {
+            $lock.Dispose()
+            [IO.File]::Delete($lockPath)
+        }
+    }
+}
 try {
     Assert-Id $Profile
     $targetPath = Get-AbsolutePath $TargetRoot
@@ -268,7 +393,18 @@ try {
 
     $queue = [Collections.Generic.Queue[string]]::new()
     $selected = [ordered]@{}
-    foreach ($kitId in $profileData['kits']) {
+    $kitAliases = @{ interface = 'interface-e-design'; dados = 'dados-seguranca-integracoes';
+        codigo = 'codigo-e-revisao'; texto = 'texto-e-pesquisa'; documentos = 'documentos-e-apresentacoes' }
+    $kitIds = @($profileData['kits'])
+    if ($PSBoundParameters.ContainsKey('Kits')) {
+        $kitIds = @($Kits -split ',' | ForEach-Object {
+            $name = $_.Trim()
+            Assert-Id $name
+            if ($kitAliases.ContainsKey($name)) { $kitAliases[$name] } else { $name }
+        } | Select-Object -Unique)
+        if (-not $kitIds.Count) { throw 'Selecione pelo menos um kit.' }
+    }
+    foreach ($kitId in $kitIds) {
         Assert-Id $kitId
         $kit = Read-JsonFile (Join-SafeRelative $hubRoot "kits/$kitId.json")
         if ($kit['id'] -cne $kitId -or $kit['items'] -isnot [array]) { throw "Kit inválido '$kitId'." }
@@ -453,11 +589,62 @@ try {
         adapter = $adapterData['id']
         target_root = $targetPath
         project_context = $contextId
-        kits = $profileData['kits']
+        kits = $kitIds
         entries = $entries
         homonyms = $homonyms
         agent_homonyms = $agentHomonyms
         warnings = @($warnings.ToArray())
+    }
+    if ($Apply) {
+        $result.mode = 'apply'
+        $pending = @($entries | Where-Object { $_.type -eq 'skill' -and $_.source_status -ne 'present' })
+        if ($blocked -or $warnings.Count -or $pending.Count) {
+            $result.status = 'blocked'
+            $result | ConvertTo-Json -Depth 12
+            exit 1
+        }
+        if (-not $entries.Count) { throw 'O plano não contém skills.' }
+        $changes = @(
+            foreach ($entry in ($entries | Where-Object type -eq 'skill')) {
+                $receipt = Get-PackageReceipt (Split-Path -Parent $entry.source) $entry.id
+                $entry['action'] = 'install'
+                if ($entry.destination_status -eq 'managed_clean') {
+                    $before = Read-JsonFile $entry.marker
+                    $entry['previousMarkerHash'] = (Get-FileHash -LiteralPath $entry.marker).Hash
+                    if (Test-SameReceipt $receipt $before) {
+                        $entry['action'] = 'unchanged'
+                        continue
+                    }
+                    $entry['action'] = 'update'
+                } else {
+                    $entry['previousMarkerHash'] = $null
+                }
+                $entry['receipt'] = $receipt
+                $entry
+            }
+        )
+        foreach ($entry in ($entries | Where-Object type -eq 'agent')) {
+            $entry['action'] = 'agent_not_applied'
+        }
+        if (-not $changes.Count) {
+            $result.status = 'unchanged'
+            $result | ConvertTo-Json -Depth 12
+            exit 0
+        }
+        $result.status = 'awaiting_confirmation'
+        Write-Host "Plano para '$targetPath' ($Profile): awaiting_confirmation"
+        foreach ($entry in $entries) {
+            Write-Host "  $($entry.action): $($entry.id) -> $($entry.destination)"
+        }
+        if ((Read-Host 'Digite APLICAR para confirmar a escrita no projeto') -cne 'APLICAR') {
+            $result.status = 'cancelled'
+        } else {
+            Invoke-SkillProjection $changes $targetPath $skillRoot
+            $result.status = 'applied'
+        }
+        if ($AsJson) { $result | ConvertTo-Json -Depth 12 }
+        else { "Resultado: $($result.status). Skills no plano de alteração: $($changes.Count)." }
+        exit 0
     }
     if ($AsJson) {
         $result | ConvertTo-Json -Depth 12
@@ -489,7 +676,7 @@ try {
     exit 0
 } catch {
     if ($AsJson) {
-        @{ mode = 'dry-run'; status = 'invalid'; error = $_.Exception.Message } | ConvertTo-Json
+        @{ mode = $(if ($Apply) { 'apply' } else { 'dry-run' }); status = 'invalid'; error = $_.Exception.Message } | ConvertTo-Json
     } else {
         Write-Error $_.Exception.Message -ErrorAction Continue
     }
