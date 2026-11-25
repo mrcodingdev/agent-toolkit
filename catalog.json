@@ -364,14 +364,14 @@
     {
       "id": "incremental-implementation",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Entrega mudanças em partes verificáveis e preserva contratos.",
       "source": "skills/incremental-implementation",
       "provenance": {
         "upstream_repository": "https://github.com/addyosmani/agent-skills",
-        "upstream_commit": "indeterminado",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "MIT",
         "evidence": "Correspondência de conteúdo com variante local alterada. Commit da cópia indeterminado.",
         "legacy_candidates": [
           {
@@ -385,8 +385,14 @@
             "sha256": "3a3581e7084a0dc85af420afcc91211a159d3dc46f3d81075a4d53c566b70b80"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "divergent"
+        "resolution": "imported",
+        "variant_status": "divergent",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "73dc042f83d43dd3d38e31f30eb3241dab4552fe86240a510b85d73f46aa8370",
+          "references/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+          "SKILL.md": "3203799ee914dbc226069d9283556a17451ec5e51ace5c87d950d1fa2e020e4c"
+        }
       },
       "dependencies": [
         {
@@ -416,14 +422,18 @@
           "kind": "resource",
           "id": "criterios-de-conclusao",
           "mode": "conditional",
-          "note": "Aplique o checklist do projeto quando existir e descreva a verificação observável."
+          "note": "Aplique o checklist do projeto quando existir e descreva a verificação observável.",
+          "path": "references/definition-of-done.md",
+          "path_base": "item"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Base Addy 0.6.7 com ajustes registrados no pacote."
+      ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Desvincular as etapas de implementação e validação do handoff e do checklist compartilhado do ERP."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -502,14 +512,14 @@
     {
       "id": "git-workflow-and-versioning",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Orienta branches, commits e releases conforme autorização.",
       "source": "skills/git-workflow-and-versioning",
       "provenance": {
         "upstream_repository": "https://github.com/addyosmani/agent-skills",
-        "upstream_commit": "indeterminado",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "MIT",
         "evidence": "Correspondência de conteúdo com variante local alterada.",
         "legacy_candidates": [
           {
@@ -523,8 +533,13 @@
             "sha256": "0d9427de4fe7443625cb2bf0a0ef09927931f4f740df6890c164dea88876e55f"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "divergent"
+        "resolution": "imported",
+        "variant_status": "divergent",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "918864b1c424e98c86409563191824d643520e249ea5d3a91604182da3d28c09",
+          "SKILL.md": "4ad57a74d3310e051133ab02ac4c62b66a7d6f03e45e7a40fa6127a4c7befece"
+        }
       },
       "dependencies": [
         {
@@ -555,11 +570,13 @@
           "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
         }
       ],
-      "notes": [],
+      "notes": [
+        "Base Addy 0.6.7 com ajustes registrados no pacote."
+      ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Consultar a política Git do projeto e a autorização do usuário, com exemplos independentes do ERP."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -966,14 +983,14 @@
     {
       "id": "frontend-ui-engineering",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Trabalha componentes, estados, acessibilidade e responsividade na stack em uso.",
       "source": "skills/frontend-ui-engineering",
       "provenance": {
         "upstream_repository": "https://github.com/addyosmani/agent-skills",
-        "upstream_commit": "indeterminado",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "MIT",
         "evidence": "Correspondência de conteúdo com Addy e referências locais do Front-End Checklist.",
         "legacy_candidates": [
           {
@@ -987,8 +1004,14 @@
             "sha256": "4d086de2ad67556e3df2f25a2f5b5318d864428f1641dbaebf01589de8557728"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "divergent"
+        "resolution": "imported",
+        "variant_status": "divergent",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "73faa92cb502627a9cbf7aa58f5f25307f9b5e8eb119db278223dbe8be975480",
+          "references/accessibility-checklist.md": "61c759d94d52296231f5f310b92b401f56c44e4430dc3cc95ebac5d7b1d5ffac",
+          "SKILL.md": "af74eb935158daf9d82ef0d3b024200cc3d77152ac89a6b08b5e1d551428a009"
+        }
       },
       "dependencies": [
         {
@@ -1005,14 +1028,18 @@
           "kind": "resource",
           "id": "checklist-de-acessibilidade",
           "mode": "conditional",
-          "note": "Aplique os critérios de acessibilidade relevantes à interface."
+          "note": "Aplique os critérios de acessibilidade relevantes à interface.",
+          "path": "references/accessibility-checklist.md",
+          "path_base": "item"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Base Addy 0.6.7 com ajustes registrados no pacote."
+      ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Escolher framework, biblioteca e regras de estados conforme a interface. Ter checklist de acessibilidade que possa ser usado nos dois clientes."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
