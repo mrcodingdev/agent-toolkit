@@ -1332,7 +1332,7 @@
     {
       "id": "officecli-docx",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Cria e edita documentos Word gerais.",
       "source": "skills/officecli-docx",
       "provenance": {
@@ -1358,9 +1358,15 @@
             "sha256": "c8f04f2c43e90acbcef0069403908b95cc1ace95261615cde64845db686b7180"
           }
         ],
-        "resolution": "pending-review",
+        "resolution": "imported-group-a",
         "variant_status": "divergent",
-        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "imported_files_sha256": {
+          "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+          "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+          "PROVENANCE.md": "1be0bfde60f6b23355aa6e37bf5f070728381d55a134f0f310242486c55ef94a",
+          "SKILL.md": "a5a294fc04ec9983d766cec70887d563f3337e13a8a25db37d5a522bd37fc298"
+        }
       },
       "dependencies": [
         {
@@ -1397,13 +1403,14 @@
       "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "officecli-academic-paper",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Aplica formatação acadêmica e valida a paginação.",
       "source": "skills/officecli-academic-paper",
       "provenance": {
@@ -1429,9 +1436,15 @@
             "sha256": "2f0b380fe95aafb3be5dbc87f60f681f3fea858f04f578b8ff11cbd12a862141"
           }
         ],
-        "resolution": "pending-review",
+        "resolution": "imported-group-a",
         "variant_status": "one-content-observed",
-        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "imported_files_sha256": {
+          "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+          "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+          "PROVENANCE.md": "9017539a354b25fc4c21b31c54363dcfb53fb07e61d1ef26c9a433c2892de26e",
+          "SKILL.md": "573292e01c2b9b9885c6cd24ffec5f808d88f8a1868aa0e962bcab9a479f40e5"
+        }
       },
       "dependencies": [
         {
@@ -1468,13 +1481,14 @@
       "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "officecli-pptx",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Cria e valida apresentações PowerPoint.",
       "source": "skills/officecli-pptx",
       "provenance": {
@@ -1500,9 +1514,15 @@
             "sha256": "ef64528af0d1c807f19f41955602079fc42b71a0bdbf8338c86ebf293772b2c6"
           }
         ],
-        "resolution": "pending-review",
+        "resolution": "imported-group-a",
         "variant_status": "one-content-observed",
-        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "imported_files_sha256": {
+          "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+          "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+          "PROVENANCE.md": "59a7e3c7f41661a7ca97c42c549f630a8fadef8d5479a660e1388f8488a02c03",
+          "SKILL.md": "0d53192751d5770984f16f3c34f9923377651555c667150d7f96e16e8c9757b3"
+        }
       },
       "dependencies": [
         {
@@ -1533,13 +1553,14 @@
       "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "officecli-xlsx",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Trabalha com planilhas, fórmulas, gráficos e tabelas.",
       "source": "skills/officecli-xlsx",
       "provenance": {
@@ -1565,9 +1586,15 @@
             "sha256": "2acfca80cb4d88f15e091b8fb0f22e40699526fa08c9d67767a044b4ce2eeb42"
           }
         ],
-        "resolution": "pending-review",
+        "resolution": "imported-group-a",
         "variant_status": "divergent",
-        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "imported_files_sha256": {
+          "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+          "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+          "PROVENANCE.md": "022e14d9ea6048456ee42952e518ac320ba5a9ad4cab9c4100cf15d8626f6cb6",
+          "SKILL.md": "95ed125c9c06defda5a9abc9a9a1d7329e8b183c74a4a6b9b8eab2e1529ebb90"
+        }
       },
       "dependencies": [
         {
@@ -1604,13 +1631,14 @@
       "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "officecli-data-dashboard",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Monta painéis de indicadores em Excel.",
       "source": "skills/officecli-data-dashboard",
       "provenance": {
@@ -1636,9 +1664,15 @@
             "sha256": "4fd30ddf973d68c9a2107218aa64fe6c666cc7e6e9b6614d3f91465f4cdc98c9"
           }
         ],
-        "resolution": "pending-review",
+        "resolution": "imported-group-a",
         "variant_status": "divergent",
-        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "imported_files_sha256": {
+          "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
+          "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
+          "PROVENANCE.md": "b8104d097582383d593bdb24d9b9cc313d0980c2da7abe4da7ae348e798b3134",
+          "SKILL.md": "e05a3718e4d4f93c9df4d699006e5294158a91c40e1ee087d848d50d1b4d0af0"
+        }
       },
       "dependencies": [
         {
@@ -1687,7 +1721,8 @@
       "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
