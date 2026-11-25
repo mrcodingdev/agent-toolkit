@@ -14,3 +14,7 @@ Leia o pedido, as regras aprovadas e o código. Diferencie requisitos, comportam
 Divida o trabalho por entregas verificáveis e explicite dependências. Use metodo-fundido quando houver coordenação entre camadas ou revisão independente. Para fluxo crítico, derive os resultados esperados antes de enviar o diff ao QA. Registre testes executados e pendências.
 
 Exemplo: repetir uma requisição com a mesma chave de idempotência retorna a primeira resposta e mantém uma única operação registrada. Valide a resposta e o estado persistido em ambiente de testes.
+
+Na especificação, diga quem pode ver ou executar a operação, o que deve persistir e o que ocorre quando a entrada é recusada. Registre divergências que afetam a entrega. Em modo coordenador, obtenha aceite do plano antes de delegar escrita.
+
+Para cada incremento, identifique contrato entre camadas, responsável por arquivo, dependências, critério de saída e comando ou procedimento de verificação. Preserve alterações existentes. Commit, push, merge, deploy, escrita em banco e ações destrutivas exigem autorização da tarefa.

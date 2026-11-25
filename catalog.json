@@ -31,9 +31,9 @@
         "variant_status": "divergent",
         "imported_files_sha256": {
           "PROVENANCE.md": "16f5b322a9f2862f2abdde6725a894409ff838e992622dd4b7511fdb8acf4dd5",
-          "references/frontend.md": "00a38e09f5f62cfefee18442a69c9cb0dd21ec267465ba4fc9cd9d30db5ce10b",
-          "references/qa-independente.md": "c4e560e6ac4fa2adc582ce513c5aa091fc62b11f605492e4f07a42f82405fabf",
-          "SKILL.md": "15e3595a361181e2a83ff05e9a1a37ee311986a038f88e9765bc55d9e47e9057"
+          "references/frontend.md": "19808d3fc1cb4dfae6f41243a6d6119a054c012accfede434d7cbaa76f4123dd",
+          "references/qa-independente.md": "bbe97176b504741d55ac72af6cb9284a940eab9dc2061122f5dee563b2692c24",
+          "SKILL.md": "0c95372bc6e8dc9ef5b05ddda40f62c46971fdb4cb9c370910c4e241d6d62bbe"
         }
       },
       "dependencies": [
@@ -102,7 +102,8 @@
         }
       ],
       "notes": [
-        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Especificação proporcional, Grill-Me, Addy Osmani e checkpoint do ECC. "
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Especificação proporcional, Grill-Me, Addy Osmani e checkpoint do ECC. ",
+        "Regras da raiz conferidas e complementadas. Ver docs/revisao-fidelidade.md."
       ],
       "portability": {
         "target": "universal",
@@ -138,7 +139,7 @@
         "variant_status": "divergent",
         "imported_files_sha256": {
           "PROVENANCE.md": "488525fe5d481c9a05099cf92f82df6293e254cbb3a062b6b7873000e5829f65",
-          "SKILL.md": "2e49b7fa77f8f3831a1d1af0973970d8f7510973c38057565f52e8882f7a052a"
+          "SKILL.md": "fff53877734db45241c757b2a38b2bba9414460514fb1e3d594435b89205c3b7"
         }
       },
       "dependencies": [
@@ -168,7 +169,8 @@
         }
       ],
       "notes": [
-        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Grill-Me, Spec Kit e ExecPlans. "
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Grill-Me, Spec Kit e ExecPlans. ",
+        "Regras da raiz conferidas e complementadas. Ver docs/revisao-fidelidade.md."
       ],
       "portability": {
         "target": "universal",
@@ -737,7 +739,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "5e0c8df5d722927b53f02e47a30723e04872891d9d9e0a894971cf88667f483e",
-          "SKILL.md": "d57eade6828dd3b3b0c6a7df0720010425d0b83d4497e46d88fd843552a8a7b8"
+          "SKILL.md": "7e08031b0dfeb889cfc0a585faf02e8202dc038d97260bbed23af385129569cc"
         }
       },
       "dependencies": [
@@ -772,7 +774,8 @@
         }
       ],
       "notes": [
-        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Claude-Mem, Munder Difflin e VoltAgent. "
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Claude-Mem, Munder Difflin e VoltAgent. ",
+        "Regras da raiz conferidas e complementadas. Ver docs/revisao-fidelidade.md."
       ],
       "portability": {
         "target": "universal",
@@ -808,7 +811,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "b9632718d5a3e53a0698b9857e5d2d5358db1dfe46eb08047f10597d176e8f7b",
-          "SKILL.md": "ab6325bc8520caa2dbcf1cccb0c2a051e000af2ff86c9b8df5d626e5709f6fd7"
+          "SKILL.md": "8c0dbfd18a326e97e1172138611b3495f2e8191d9138cf74a277b65fac12f188"
         }
       },
       "dependencies": [
@@ -846,7 +849,8 @@
         }
       ],
       "notes": [
-        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: OWASP, Sentry e Cloudflare como referências defensivas. "
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: OWASP, Sentry e Cloudflare como referências defensivas. ",
+        "Regras da raiz conferidas e complementadas. Ver docs/revisao-fidelidade.md."
       ],
       "portability": {
         "target": "universal",
