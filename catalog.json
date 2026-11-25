@@ -7,7 +7,7 @@
       "id": "metodo-fundido",
       "type": "skill",
       "state": "imported",
-      "description": "Coordenação de mudanças complexas, critérios, entrega e revisão independente.",
+      "description": "Use em mudanças complexas e handoffs entre agentes ou sessões para coordenar contratos, entrega incremental e QA independente. Em tarefas simples, aplique só as etapas necessárias.",
       "source": "skills/metodo-fundido",
       "provenance": {
         "upstream_repository": "indeterminado",
@@ -32,8 +32,8 @@
         "imported_files_sha256": {
           "PROVENANCE.md": "16f5b322a9f2862f2abdde6725a894409ff838e992622dd4b7511fdb8acf4dd5",
           "references/frontend.md": "19808d3fc1cb4dfae6f41243a6d6119a054c012accfede434d7cbaa76f4123dd",
-          "references/qa-independente.md": "bbe97176b504741d55ac72af6cb9284a940eab9dc2061122f5dee563b2692c24",
-          "SKILL.md": "0c95372bc6e8dc9ef5b05ddda40f62c46971fdb4cb9c370910c4e241d6d62bbe"
+          "references/qa-independente.md": "877e922e4c4df7e85af270ad709cf918a4f1d4363f17310ab33c25c6bcd82784",
+          "SKILL.md": "9b9a9405b5d32cddf2f0df70f4b3a21260ff29d5c4ba34b0d9871b19a4fa762c"
         }
       },
       "dependencies": [
@@ -115,7 +115,7 @@
       "id": "spec-driven-development",
       "type": "skill",
       "state": "imported",
-      "description": "Especifica regras conforme o risco e define o aceite observável.",
+      "description": "Defina critérios de aceite observáveis para mudanças de comportamento, regras ou contratos. Em ajustes simples, use um critério breve e amplie a especificação conforme o risco.",
       "source": "skills/spec-driven-development",
       "provenance": {
         "upstream_repository": "indeterminado",
@@ -139,7 +139,7 @@
         "variant_status": "divergent",
         "imported_files_sha256": {
           "PROVENANCE.md": "488525fe5d481c9a05099cf92f82df6293e254cbb3a062b6b7873000e5829f65",
-          "SKILL.md": "fff53877734db45241c757b2a38b2bba9414460514fb1e3d594435b89205c3b7"
+          "SKILL.md": "265f827c2c2d98c4f274b71a76e124003c6b1b68221bbc917bb8df9ae9741913"
         }
       },
       "dependencies": [
@@ -720,7 +720,7 @@
       "id": "progressive-agent-memory",
       "type": "skill",
       "state": "imported",
-      "description": "Organiza recuperação de contexto e retomada pelo handoff.",
+      "description": "Use para recuperar decisões e retomar trabalho entre sessões ou agentes. Em tarefas simples, recorra ao contexto imediato e abra o histórico apenas quando necessário.",
       "source": "skills/progressive-agent-memory",
       "provenance": {
         "upstream_repository": "indeterminado",
@@ -739,7 +739,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "5e0c8df5d722927b53f02e47a30723e04872891d9d9e0a894971cf88667f483e",
-          "SKILL.md": "7e08031b0dfeb889cfc0a585faf02e8202dc038d97260bbed23af385129569cc"
+          "SKILL.md": "f95716903846906799272eb13576b8f6d145658308588b451f51e77d8c927a56"
         }
       },
       "dependencies": [
@@ -787,7 +787,7 @@
       "id": "cybersecurity-audit",
       "type": "skill",
       "state": "imported",
-      "description": "Orienta revisão defensiva de autorização, dependências, dados e segredos.",
+      "description": "Use em revisões defensivas de autorização, dependências, dados e segredos. Limite a revisão ao escopo e ao risco da mudança.",
       "source": "skills/cybersecurity-audit",
       "provenance": {
         "upstream_repository": "indeterminado",
@@ -811,7 +811,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "b9632718d5a3e53a0698b9857e5d2d5358db1dfe46eb08047f10597d176e8f7b",
-          "SKILL.md": "8c0dbfd18a326e97e1172138611b3495f2e8191d9138cf74a277b65fac12f188"
+          "SKILL.md": "9a524a73a3a53eda106bfc5b39041671c171cf484a986a6a7e749d570f52fbef"
         }
       },
       "dependencies": [

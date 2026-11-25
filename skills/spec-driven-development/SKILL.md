@@ -1,6 +1,6 @@
 ---
 name: spec-driven-development
-description: Especifica regras conforme o risco e define o aceite observável.
+description: Defina critérios de aceite observáveis para mudanças de comportamento, regras ou contratos. Em ajustes simples, use um critério breve e amplie a especificação conforme o risco.
 ---
 
 # Especificação proporcional
@@ -11,7 +11,7 @@ description: Especifica regras conforme o risco e define o aceite observável.
 
 Leia o pedido, as regras aprovadas e o código. Diferencie requisitos, comportamento demonstrado e premissas. Use perguntas sobre dados, UX, permissões e aceite para identificar decisões em aberto. Consulte o usuário quando a resposta mudar o objetivo, a regra, a direção visual, o escopo ou a autorização.
 
-Divida o trabalho por entregas verificáveis e explicite dependências. Use metodo-fundido quando houver coordenação entre camadas ou revisão independente. Para fluxo crítico, derive os resultados esperados antes de enviar o diff ao QA. Registre testes executados e pendências.
+Divida o trabalho por entregas verificáveis e explicite dependências. Use metodo-fundido quando houver coordenação entre camadas ou revisão independente. Para fluxo crítico, derive os resultados esperados antes de enviar o diff ao QA. Registre os testes realmente executados. Nunca invente aprovação de requisito, consenso, participação de revisores ou resultado de teste. Marque como pendentes as decisões e verificações em aberto.
 
 Exemplo: repetir uma requisição com a mesma chave de idempotência retorna a primeira resposta e mantém uma única operação registrada. Valide a resposta e o estado persistido em ambiente de testes.
 
