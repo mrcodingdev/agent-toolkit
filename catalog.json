@@ -6,14 +6,14 @@
     {
       "id": "metodo-fundido",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Coordenação de mudanças complexas, critérios, entrega e revisão independente.",
       "source": "skills/metodo-fundido",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Adaptação própria. Checkpoint inspirado no strategic-compact do ECC.",
         "legacy_candidates": [
           {
@@ -27,8 +27,14 @@
             "sha256": "4161fc5d263c729b2c0ec23c415baec37396d1bd860cec56b168c8156a5dd72d"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "divergent"
+        "resolution": "imported",
+        "variant_status": "divergent",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "16f5b322a9f2862f2abdde6725a894409ff838e992622dd4b7511fdb8acf4dd5",
+          "references/frontend.md": "00a38e09f5f62cfefee18442a69c9cb0dd21ec267465ba4fc9cd9d30db5ce10b",
+          "references/qa-independente.md": "c4e560e6ac4fa2adc582ce513c5aa091fc62b11f605492e4f07a42f82405fabf",
+          "SKILL.md": "15e3595a361181e2a83ff05e9a1a37ee311986a038f88e9765bc55d9e47e9057"
+        }
       },
       "dependencies": [
         {
@@ -52,7 +58,7 @@
           "kind": "resource",
           "id": "roteiro-frontend",
           "mode": "conditional",
-          "path": "references/frontend-referencias.md",
+          "path": "references/frontend.md",
           "note": "Arquivo interno do pacote, usado em mudanças de interface.",
           "path_base": "item"
         },
@@ -96,26 +102,25 @@
         }
       ],
       "notes": [
-        "Há três variantes de conteúdo no inventário de origem. Os dois arquivos auxiliares foram confirmados na cópia da raiz do MrStock. Escolha após o diff.",
-        "Alinhar os papéis e o handoff aos clientes mantidos antes de ativar."
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Especificação proporcional, Grill-Me, Addy Osmani e checkpoint do ECC. "
       ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Separar o fluxo de especificação, entrega e QA dos caminhos, papéis e exemplos do ERP. Generalizar os dois roteiros auxiliares."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "spec-driven-development",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Especifica regras conforme o risco e define o aceite observável.",
       "source": "skills/spec-driven-development",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Adaptação local. Inspirações documentadas em Grill-Me, to-tickets, Spec Kit e ExecPlans.",
         "legacy_candidates": [
           {
@@ -129,8 +134,12 @@
             "sha256": "ea69a9afd020f2087859cf79587b7fd2d2b923fd4b34b5fb3b76c6a956b1fe71"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "divergent"
+        "resolution": "imported",
+        "variant_status": "divergent",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "488525fe5d481c9a05099cf92f82df6293e254cbb3a062b6b7873000e5829f65",
+          "SKILL.md": "2e49b7fa77f8f3831a1d1af0973970d8f7510973c38057565f52e8882f7a052a"
+        }
       },
       "dependencies": [
         {
@@ -159,12 +168,12 @@
         }
       ],
       "notes": [
-        "Spec Kit como referência de método: https://github.com/github/spec-kit"
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Grill-Me, Spec Kit e ExecPlans. "
       ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Preservar a especificação proporcional e substituir exemplos comerciais e links de handoff por referências do projeto."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -708,14 +717,14 @@
     {
       "id": "progressive-agent-memory",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Organiza recuperação de contexto e retomada pelo handoff.",
       "source": "skills/progressive-agent-memory",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Adaptação local inspirada em Claude-Mem, Munder Difflin, FreeToken e VoltAgent.",
         "legacy_candidates": [
           {
@@ -724,8 +733,12 @@
             "sha256": "2e1336e679261c26b46d00361fc1a1fafee404747487e5c9c86d52e9c0efd5c3"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "5e0c8df5d722927b53f02e47a30723e04872891d9d9e0a894971cf88667f483e",
+          "SKILL.md": "d57eade6828dd3b3b0c6a7df0720010425d0b83d4497e46d88fd843552a8a7b8"
+        }
       },
       "dependencies": [
         {
@@ -759,25 +772,25 @@
         }
       ],
       "notes": [
-        "Revisar instruções de handoff específicas de cliente antes de ativar."
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Claude-Mem, Munder Difflin e VoltAgent. "
       ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Remover dependência de módulos, ferramentas e caminhos do ERP. Usar o mecanismo de memória disponível e evidência sem credenciais."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "cybersecurity-audit",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Orienta revisão defensiva de autorização, dependências, dados e segredos.",
       "source": "skills/cybersecurity-audit",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Skill local com referências a OWASP, Sentry e Cloudflare.",
         "legacy_candidates": [
           {
@@ -791,8 +804,12 @@
             "sha256": "4c6f0d40a8ae77868e5754c818d5d0ac9897908108a8477d527e03562ee5f436"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "b9632718d5a3e53a0698b9857e5d2d5358db1dfe46eb08047f10597d176e8f7b",
+          "SKILL.md": "ab6325bc8520caa2dbcf1cccb0c2a051e000af2ff86c9b8df5d626e5709f6fd7"
+        }
       },
       "dependencies": [
         {
@@ -829,12 +846,12 @@
         }
       ],
       "notes": [
-        "A revisão de compatibilidade deve preservar o escopo defensivo do hub."
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: OWASP, Sentry e Cloudflare como referências defensivas. "
       ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Preservar revisão defensiva. Aplicar autenticação, controle de acesso e checagens de segredos conforme a aplicação."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -1261,14 +1278,14 @@
     {
       "id": "creative-motion-engineering",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Orienta microinterações, animação e movimento reduzido.",
       "source": "skills/creative-motion-engineering",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Skill local baseada em Anime.js.",
         "legacy_candidates": [
           {
@@ -1277,8 +1294,12 @@
             "sha256": "f1807350badeb16031cf91afc90aaf1b489543f6d5ed787aeb37b1befeb15d17"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "de1e8a29a9bfd96bd80eac120686a66f6a8ff2e7064d2a4ce457c5ef773e1b01",
+          "SKILL.md": "726cee71bb72fe24462d3617edab862684324163b6d6ba7cf6706e32003cfa6d"
+        }
       },
       "dependencies": [
         {
@@ -1298,11 +1319,13 @@
           "mode": "reference"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Anime.js e as práticas de movimento do projeto. "
+      ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Tratar a biblioteca de movimento como escolha do projeto e trocar exemplos de balcão e confirmação fiscal por interações genéricas."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
