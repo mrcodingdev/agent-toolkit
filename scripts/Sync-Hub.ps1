@@ -17,6 +17,7 @@ param(
     [Parameter(Mandatory)][string]$Profile,
     [Parameter(Mandatory)][string]$TargetRoot,
     [string[]]$AdditionalSkillRoot = @(),
+    [switch]$IncludeContextItems,
     [switch]$AsJson
 )
 
@@ -243,6 +244,7 @@ try {
     }
     $contextId = $profileData['project_context']
     $contextResources = @{}
+    $optionalItems = @()
     if ($null -ne $contextId) {
         Assert-Id $contextId
         $context = Read-JsonFile (Join-SafeRelative $hubRoot "profiles/contexts/$contextId.json")
@@ -250,6 +252,7 @@ try {
             throw "Contexto de projeto inválido '$contextId'."
         }
         $contextResources = $context['resources_by_item']
+        $optionalItems = @($context['optional_items'] | Where-Object { $_ })
     }
 
     $skillRoot = Join-SafeRelative $targetPath $adapterData['skill_directory']
@@ -275,9 +278,20 @@ try {
             $selected[$id] += "kit:$kitId"
         }
     }
+    if ($IncludeContextItems) {
+        if (-not $contextId) { throw 'O perfil não declara contexto opcional.' }
+        foreach ($id in $optionalItems) {
+            Assert-Id $id
+            if (-not $selected.Contains($id)) { $queue.Enqueue($id); $selected[$id] = @() }
+            $selected[$id] += "context:$contextId"
+        }
+    }
     while ($queue.Count) {
         $id = $queue.Dequeue()
         if (-not $items.ContainsKey($id)) { throw "Item '$id' ausente no catálogo." }
+        if ($items[$id]['scope'] -and $items[$id]['scope'] -cne $contextId) {
+            throw "Item '$id' requer o contexto '$($items[$id]['scope'])'."
+        }
         foreach ($dependency in $items[$id]['dependencies']) {
             if ($dependency -isnot [System.Collections.IDictionary] -or
                 $dependency['kind'] -cnotin @('skill', 'agent', 'resource', 'tool', 'service') -or

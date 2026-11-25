@@ -331,8 +331,8 @@
         "imported_files_sha256": {
           "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
           "PROVENANCE.md": "4171cf43d1f4bf21bb483fbb9c6ed11ad6db82e3c0a6a81ba5d3b6b8817a036c",
-          "SKILL.md": "79f5bc5c1560ff36ad596ddd711f97adbd010998ad4e2aef794cbcc3fdad7f56",
-          "references/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee"
+          "references/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+          "SKILL.md": "79f5bc5c1560ff36ad596ddd711f97adbd010998ad4e2aef794cbcc3fdad7f56"
         }
       },
       "dependencies": [
@@ -475,8 +475,8 @@
         "imported_files_sha256": {
           "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
           "PROVENANCE.md": "fbf9fbdad65e8a6e0930927c3300059ac3e95731ae9702eabd1de9c41da91b87",
-          "SKILL.md": "71fdddb96c2c54041fcfbfdaef3c172b202fb9240b609e658d9d82edbed6cad1",
-          "references/testing-patterns.md": "f0bf05acd0edcadc27297ad5b74f104c8103ccfedba1a05cd6d6ae4af8364c56"
+          "references/testing-patterns.md": "f0bf05acd0edcadc27297ad5b74f104c8103ccfedba1a05cd6d6ae4af8364c56",
+          "SKILL.md": "71fdddb96c2c54041fcfbfdaef3c172b202fb9240b609e658d9d82edbed6cad1"
         }
       },
       "dependencies": [
@@ -959,14 +959,14 @@
     {
       "id": "n8n-automation",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Orienta leitura e manutenção autorizada de workflows n8n.",
       "source": "skills/n8n-automation",
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral",
         "evidence": "Skill própria com instruções de integração dependentes do ambiente.",
         "legacy_candidates": [
           {
@@ -975,8 +975,12 @@
             "sha256": "570a92ed70320d2b6202233d33238127e0567ffbf0ab316c5e75324a57eff433"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "13741e0164937d98faf9e443100423b1ae77c8dca193ca4f9e143d3392b483fc",
+          "SKILL.md": "71bb04d04b28652ef380521012901cd8570af002e4321fd7976cc611b293d209"
+        }
       },
       "dependencies": [
         {
@@ -993,13 +997,12 @@
         }
       ],
       "notes": [
-        "A candidata carrega identificadores e endereços operacionais. Revisar e generalizar antes de qualquer importação."
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Apenas no contexto opcional do MrStock. Parâmetros operacionais resolvidos fora do hub. "
       ],
       "portability": {
         "target": "project",
         "legacy_review": "adaptation-required",
-        "adaptation": "Manter padrões e contratos de automação reutilizáveis. Receber a instância e os workflows pelo projeto, com segredos no cliente autorizado.",
-        "implementation": "blocked-pending-sanitization"
+        "implementation": "imported-pending-client-validation"
       },
       "scope": "mrstock"
     },
@@ -1093,9 +1096,6 @@
         "variant_status": "one-content-observed",
         "upstream_ref": "v2.13.0",
         "imported_files_sha256": {
-          "LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
-          "PROVENANCE.md": "56de31c5e959f68645055adba1d1b0d28f233af9836fcd26b3b0597edde18bf4",
-          "SKILL.md": "d0b0df69139f44c1c0f0b843ca56f22fd6b6c3d74a6694a37a3cb415a5a8bcef",
           "data/slide-backgrounds.csv": "d1bb701b87bef493d72974d6fac1087c8ba4e2df14185fe3e0c36a13fe35f3d1",
           "data/slide-charts.csv": "12ef876cd76e67a6553444bfa2ebf1d5d4d6216289d34db052a6e87421135033",
           "data/slide-color-logic.csv": "ea68c737075f1615b2a7e461e2878c06bfe8f803dcabfbcc2977ffe5f9ec9ded",
@@ -1104,6 +1104,8 @@
           "data/slide-layouts.csv": "95d558c1b7d2552d7a75402dc68facbd16125e574985851db5729d1145e14896",
           "data/slide-strategies.csv": "f656be0ab0b3a85fa7fc74202e9701a7236220412d67d5f63eb6dbb100bb2639",
           "data/slide-typography.csv": "b96cd11dd4ff1dea8a9454b0b9e898e7f82f9243182f8f237af1f2c9b8824ce5",
+          "LICENSE": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+          "PROVENANCE.md": "56de31c5e959f68645055adba1d1b0d28f233af9836fcd26b3b0597edde18bf4",
           "references/component-specs.md": "b265d979a741dd748d4e595e6898ae430faeef4f6d13d7a634fa6241b91d2da4",
           "references/component-tokens.md": "e27f8f5999badee425c98235eabbd2cb3ebe2a1a364766d5c7a6b3134ceaaec8",
           "references/primitive-tokens.md": "91e6caa12646c08c8aadf8e09399aed65760a25c8d80595936d81a9131118fc3",
@@ -1121,6 +1123,7 @@
           "scripts/slide_search_core.py": "2464050ae338eb50728086046b644845fa7ae943f32efead3908fdbe1473edbe",
           "scripts/tests/test_validate_tokens.py": "a32f34a9e89542a341b6ff3ee4392494b48dea622b22b99652d3cf0c1a1ee966",
           "scripts/validate-tokens.cjs": "65f03a29290b9029d8cc27537701f226de7bcffc303b3bc361648fadfa09b77d",
+          "SKILL.md": "d0b0df69139f44c1c0f0b843ca56f22fd6b6c3d74a6694a37a3cb415a5a8bcef",
           "templates/design-tokens-starter.json": "5444f477b06bab9c72e2cc289d4a9104efef653391c9639972bcb712d5f2d81e"
         }
       },
