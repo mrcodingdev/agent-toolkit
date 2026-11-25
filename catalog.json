@@ -857,14 +857,14 @@
     {
       "id": "database-migrations-sql-migrations",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Planeja migrações consistentes, verificáveis e reversíveis.",
       "source": "skills/database-migrations-sql-migrations",
       "provenance": {
         "upstream_repository": "https://github.com/sickn33/agentic-awesome-skills",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral",
         "evidence": "Metadado community e correspondência byte a byte com pacote Curated Engineering local.",
         "legacy_candidates": [
           {
@@ -878,18 +878,14 @@
             "sha256": "9063ff09d68aaf0c66d55e683f8fffc41149c7aed85ab19cd73b3adc3c0ca98e"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "364a597d35658bd80062d56d5db800c3db6a8f47805e1bd7fb3a3ef40dc1464a",
+          "SKILL.md": "855c6f50052ff0c156c651be4e42c49bc0863dbca6b52a3b62b794d43563948b"
+        }
       },
       "dependencies": [
-        {
-          "kind": "resource",
-          "id": "guia-de-migracao",
-          "mode": "conditional",
-          "path": "resources/implementation-playbook.md",
-          "note": "Arquivo interno da skill, para cenários compatíveis com a stack.",
-          "path_base": "item"
-        },
         {
           "kind": "tool",
           "id": "sgbd-sql-do-projeto",
@@ -903,23 +899,26 @@
           "note": "Apenas quando pertencem ao projeto em análise."
         }
       ],
-      "notes": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. A cópia histórica e o playbook ficaram fora; a licença deles permanece indeterminada. "
+      ],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "database-optimizer",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Analisa consultas, índices e planos de execução do SGBD em uso.",
       "source": "skills/database-optimizer",
       "provenance": {
         "upstream_repository": "https://github.com/sickn33/agentic-awesome-skills",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral",
         "evidence": "Metadado community e correspondência de conteúdo. Versão de instalação indeterminada.",
         "legacy_candidates": [
           {
@@ -933,8 +932,12 @@
             "sha256": "bf78c7b8bc80a746e98361d1eda1e820e4134a17f03c523695dd8ccb8a46c88f"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "364a597d35658bd80062d56d5db800c3db6a8f47805e1bd7fb3a3ef40dc1464a",
+          "SKILL.md": "423df18c96d8ec9aa18897446c51f9185c1734e017d766ec6ca6aa4dc1977e90"
+        }
       },
       "dependencies": [
         {
@@ -944,10 +947,13 @@
           "note": "Acesso autorizado aos recursos de planos e métricas do SGBD em uso."
         }
       ],
-      "notes": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. A cópia histórica e o playbook ficaram fora; a licença deles permanece indeterminada. "
+      ],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -1214,14 +1220,14 @@
     {
       "id": "web-quality-skills",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Verifica acessibilidade, desempenho, SEO e qualidade frontend.",
       "source": "skills/web-quality-skills",
       "provenance": {
         "upstream_repository": "https://github.com/addyosmani/web-quality-skills",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Adaptação local com Front-End Checklist de David Dias e Taste Skill.",
         "legacy_candidates": [
           {
@@ -1230,8 +1236,12 @@
             "sha256": "7d9b52c60a78a89532669af629eb33367c905d4eaaf5925ce2996a4332fa2a8f"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "df22789ff926cb47a55eba18feb9d27b2cf27485717d29bd68cd69c40066f8be",
+          "SKILL.md": "1458859c543aca90fe29889ee553683fe33ba04de7468cbc3b7d2795d161cef9"
+        }
       },
       "dependencies": [
         {
@@ -1268,11 +1278,13 @@
           "note": "Consulte somente a configuração aplicável ao servidor do projeto."
         }
       ],
-      "notes": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: Web Quality Skills de Addy Osmani, Front-End Checklist de David Dias e Taste Skill. "
+      ],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Descobrir os estilos, servidor, navegador e comandos da aplicação em análise."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
@@ -1331,14 +1343,14 @@
     {
       "id": "shuorenhua",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Edita linguagem artificial preservando fatos e voz.",
       "source": "skills/shuorenhua",
       "provenance": {
         "upstream_repository": "https://github.com/MrGeDiao/shuorenhua",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Fonte declarada no frontmatter local.",
         "legacy_candidates": [
           {
@@ -1347,43 +1359,34 @@
             "sha256": "436e6bbe5782a7be9837b9be0b5dea06b9d2e54bff40ee31e5737768bbaf2a77"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
-      },
-      "dependencies": [
-        {
-          "kind": "resource",
-          "id": "guia-editorial",
-          "mode": "reference",
-          "path": "references/editing-guide.md",
-          "path_base": "item"
-        },
-        {
-          "kind": "resource",
-          "id": "exemplos-editoriais",
-          "mode": "reference",
-          "path": "references/examples.md",
-          "path_base": "item"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "c55bdf9551629b20543975b0d657d53e383ae0635a7c640c67521e7b9778e666",
+          "SKILL.md": "d0bec0ac4ba48d819c3edaea57c36dcc1949c7fcb5b7c82a24adf6678da34cba"
         }
+      },
+      "dependencies": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: MrGeDiao/shuorenhua. "
       ],
-      "notes": [],
       "portability": {
         "target": "universal",
         "legacy_review": "adaptation-required",
-        "adaptation": "Manter revisão editorial e voz em PT-BR. Receber terminologia e nomes do projeto em uso."
+        "implementation": "imported-pending-client-validation"
       }
     },
     {
       "id": "paperthin",
       "type": "skill",
-      "state": "proposed",
+      "state": "imported",
       "description": "Revisa concisão, clareza e argumentação.",
       "source": "skills/paperthin",
       "provenance": {
         "upstream_repository": "https://github.com/LilMGenius/paperthin",
         "upstream_commit": "indeterminado",
         "package_version": "indeterminado",
-        "license": "indeterminado",
+        "license": "autoral, derivação possível",
         "evidence": "Fonte declarada no frontmatter local.",
         "legacy_candidates": [
           {
@@ -1392,23 +1395,21 @@
             "sha256": "24738a74128c342718e863f9a0654281d19edca4abd6dc58fd08f457c7c7e745"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
-      },
-      "dependencies": [
-        {
-          "kind": "resource",
-          "id": "guias-de-edicao",
-          "mode": "reference",
-          "path": "references/",
-          "note": "Guias aim, debloat, dedash, feynman e hate são materiais internos. Menções com barra ganharão rota conforme suporte do cliente.",
-          "path_base": "item"
+        "resolution": "imported",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "PROVENANCE.md": "6fc4e12ddec1b847d1a22bd860439800b5c1bc201623591b53584eb4d7b45fed",
+          "SKILL.md": "3e10f94faf151f4ae0eed8eecaa42dbba2b2ab344aad2f33f93f6a8754b67f10"
         }
+      },
+      "dependencies": [],
+      "notes": [
+        "Redação própria para o hub, a partir das práticas revisadas do legado. Referências de método: LilMGenius/paperthin. "
       ],
-      "notes": [],
       "portability": {
         "target": "universal",
-        "legacy_review": "no-project-binding-observed"
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
       }
     },
     {

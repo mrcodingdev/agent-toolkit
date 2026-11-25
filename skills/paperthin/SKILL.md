@@ -1,0 +1,16 @@
+---
+name: paperthin
+description: Revisa concisão, clareza e argumentação.
+---
+
+# Revisão de clareza e concisão
+
+Escolha o tipo de revisão de acordo com o pedido:
+
+- **Foco:** confirme o objetivo e retire desvios.
+- **Enxugamento:** corte repetição, abstrações e estrutura sem função.
+- **Pontuação:** substitua pausas mecânicas por frases que conservem o sentido.
+- **Clareza:** explique o raciocínio com um exemplo curto e confronte a explicação com o original.
+- **Revisão crítica:** aponte premissas frágeis e omissões com exemplos, sem inventar falhas.
+
+Preserve evidência, números e voz. Quando entregar alterações, destaque as que mudam interpretação ou compromisso.
