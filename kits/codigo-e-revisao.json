@@ -1,0 +1,16 @@
+{
+  "id": "codigo-e-revisao",
+  "purpose": "Implementar e revisar mudanças com contratos, evidências e retomada.",
+  "when_to_use": "Mudança transversal, trabalho em incrementos, revisão ou handoff prolongado.",
+  "activation": "on-demand",
+  "items": [
+    "planning-and-task-breakdown",
+    "incremental-implementation",
+    "test-driven-development",
+    "git-workflow-and-versioning",
+    "change-impact",
+    "documentation-and-adrs",
+    "progressive-agent-memory"
+  ],
+  "dependencies": []
+}

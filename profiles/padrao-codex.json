@@ -1,0 +1,8 @@
+{
+  "id": "padrao-codex",
+  "adapter": "codex",
+  "kits": [
+    "nucleo"
+  ],
+  "scope": "project"
+}

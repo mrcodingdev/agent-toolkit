@@ -1,0 +1,9 @@
+{
+  "id": "mrstock-codex",
+  "adapter": "codex",
+  "kits": [
+    "nucleo"
+  ],
+  "scope": "project",
+  "project_context": "mrstock"
+}

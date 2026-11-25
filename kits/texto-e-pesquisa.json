@@ -1,0 +1,12 @@
+{
+  "id": "texto-e-pesquisa",
+  "purpose": "Revisar texto em PT-BR e verificar alegações técnicas em fontes primárias.",
+  "when_to_use": "Redação, revisão editorial ou pesquisa que dependa de documentação oficial.",
+  "activation": "on-demand",
+  "items": [
+    "shuorenhua",
+    "paperthin",
+    "docs-researcher"
+  ],
+  "dependencies": []
+}

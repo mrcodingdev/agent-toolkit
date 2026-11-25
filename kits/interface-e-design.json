@@ -1,0 +1,20 @@
+{
+  "id": "interface-e-design",
+  "purpose": "Criar ou validar interfaces com componentes, tokens e evidência visual.",
+  "when_to_use": "Mudança de tela, interação, acessibilidade ou qualidade web.",
+  "activation": "on-demand",
+  "items": [
+    "frontend-ui-engineering",
+    "design-system",
+    "web-quality-skills",
+    "creative-motion-engineering"
+  ],
+  "dependencies": [
+    {
+      "kind": "service",
+      "id": "impeccable",
+      "mode": "reference",
+      "note": "Plugin opcional gerenciado pelo cliente para direção visual mais ampla."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "claude-code",
+  "skill_directory": ".claude/skills",
+  "agent_directory": ".claude/agents",
+  "agent_extension": ".md",
+  "other_project_skill_directories": [],
+  "standard_user_skill_directories": [
+    "~/.claude/skills"
+  ],
+  "manual_invocation": {
+    "file": "SKILL.md",
+    "field": "disable-model-invocation",
+    "value": true
+  },
+  "documentation": [
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/sub-agents"
+  ]
+}

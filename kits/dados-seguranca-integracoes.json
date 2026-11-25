@@ -1,0 +1,12 @@
+{
+  "id": "dados-seguranca-integracoes",
+  "purpose": "Revisar controles defensivos, dados SQL e integrações da aplicação.",
+  "when_to_use": "Mudança em autorização, dados, desempenho do banco ou fluxo de integração.",
+  "activation": "on-demand",
+  "items": [
+    "cybersecurity-audit",
+    "database-migrations-sql-migrations",
+    "database-optimizer"
+  ],
+  "dependencies": []
+}

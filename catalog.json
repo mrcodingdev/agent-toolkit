@@ -1,0 +1,1879 @@
+{
+  "schema_version": 1,
+  "project": "agent-toolkit",
+  "mode": "dry-run",
+  "items": [
+    {
+      "id": "metodo-fundido",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Coordenação de mudanças complexas, critérios, entrega e revisão independente.",
+      "source": "skills/metodo-fundido",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Adaptação própria. Checkpoint inspirado no strategic-compact do ECC.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/metodo-fundido/SKILL.md",
+            "sha256": "ffe4ee683bc7a6bc58b3bca304bc1d21403c9008d78004fce79aee8163bc4f39"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/metodo-fundido/SKILL.md",
+            "sha256": "4161fc5d263c729b2c0ec23c415baec37396d1bd860cec56b168c8156a5dd72d"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent"
+      },
+      "dependencies": [
+        {
+          "kind": "skill",
+          "id": "spec-driven-development",
+          "mode": "required"
+        },
+        {
+          "kind": "skill",
+          "id": "incremental-implementation",
+          "mode": "conditional",
+          "note": "Para mudanças com implementação em incrementos."
+        },
+        {
+          "kind": "skill",
+          "id": "change-impact",
+          "mode": "conditional",
+          "note": "Quando houver consumidores, contrato ou persistência afetados."
+        },
+        {
+          "kind": "resource",
+          "id": "roteiro-frontend",
+          "mode": "conditional",
+          "path": "references/frontend-referencias.md",
+          "note": "Arquivo interno do pacote, usado em mudanças de interface.",
+          "path_base": "item"
+        },
+        {
+          "kind": "resource",
+          "id": "roteiro-qa-independente",
+          "mode": "conditional",
+          "path": "references/qa-independente.md",
+          "note": "Arquivo interno do pacote, usado em mudanças críticas.",
+          "path_base": "item"
+        },
+        {
+          "kind": "agent",
+          "id": "test-engineer",
+          "mode": "conditional",
+          "note": "Um revisor independente pode assumir o QA crítico."
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        },
+        {
+          "kind": "resource",
+          "id": "design-system-do-projeto",
+          "mode": "conditional",
+          "note": "Use os componentes e tokens locais quando existirem."
+        },
+        {
+          "kind": "resource",
+          "id": "referencias-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte o índice técnico ou as fontes primárias disponíveis."
+        }
+      ],
+      "notes": [
+        "Há três variantes de conteúdo no inventário de origem. Os dois arquivos auxiliares foram confirmados na cópia da raiz do MrStock. Escolha após o diff.",
+        "Alinhar os papéis e o handoff aos clientes mantidos antes de ativar."
+      ],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Separar o fluxo de especificação, entrega e QA dos caminhos, papéis e exemplos do ERP. Generalizar os dois roteiros auxiliares."
+      }
+    },
+    {
+      "id": "spec-driven-development",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Especifica regras conforme o risco e define o aceite observável.",
+      "source": "skills/spec-driven-development",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Adaptação local. Inspirações documentadas em Grill-Me, to-tickets, Spec Kit e ExecPlans.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/spec-driven-development/SKILL.md",
+            "sha256": "1a32d5bf72a5a99dd1df4486353ab07553c4b6b11ac501616c8147bd23263768"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/spec-driven-development/SKILL.md",
+            "sha256": "ea69a9afd020f2087859cf79587b7fd2d2b923fd4b34b5fb3b76c6a956b1fe71"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent"
+      },
+      "dependencies": [
+        {
+          "kind": "skill",
+          "id": "metodo-fundido",
+          "mode": "conditional",
+          "note": "Para coordenação entre camadas ou revisão independente. O ciclo com Método Fundido é condicional neste sentido."
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        },
+        {
+          "kind": "resource",
+          "id": "referencias-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte o índice técnico ou as fontes primárias disponíveis."
+        }
+      ],
+      "notes": [
+        "Spec Kit como referência de método: https://github.com/github/spec-kit"
+      ],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Preservar a especificação proporcional e substituir exemplos comerciais e links de handoff por referências do projeto."
+      }
+    },
+    {
+      "id": "debugging-and-error-recovery",
+      "type": "skill",
+      "state": "imported",
+      "description": "Reproduz regressões, isola causa e valida a correção.",
+      "source": "skills/debugging-and-error-recovery",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "package_version": "0.6.7",
+        "license": "MIT",
+        "evidence": "Correspondência byte a byte com o pacote local Addy 0.6.7.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/debugging-and-error-recovery/SKILL.md",
+            "sha256": "67ce2c9442da0c5a6e3515617fc9c4003cfe232ef7c7210da342f40f508f9958"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/debugging-and-error-recovery/SKILL.md",
+            "sha256": "67ce2c9442da0c5a6e3515617fc9c4003cfe232ef7c7210da342f40f508f9958"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "dde7a70dbc91afb550187be83b459ac0edf276a9728dd5ad47defe4322ea3240",
+          "SKILL.md": "67ce2c9442da0c5a6e3515617fc9c4003cfe232ef7c7210da342f40f508f9958"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "comando-de-teste-da-stack",
+          "mode": "required"
+        },
+        {
+          "kind": "tool",
+          "id": "git",
+          "mode": "conditional",
+          "note": "Histórico, diff e bisseção quando aplicável."
+        },
+        {
+          "kind": "skill",
+          "id": "test-driven-development",
+          "mode": "reference"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "search-first",
+      "type": "skill",
+      "state": "imported",
+      "description": "Procura código reutilizável e fontes primárias antes de ampliar um projeto.",
+      "source": "skills/search-first",
+      "provenance": {
+        "upstream_repository": "https://github.com/affaan-m/ECC",
+        "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "package_version": "indeterminado",
+        "license": "MIT",
+        "evidence": "Origem fixada no handoff de adoção.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/search-first/SKILL.md",
+            "sha256": "c884f6ec99e416a5d4fcad16d65dd4d52af9622f51dd2c0191a32d67513249b2"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "imported_files_sha256": {
+          "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+          "PROVENANCE.md": "701e2142683d503d9934570d366375a4b37eaa0853b68f34e53b5dd181b2a110",
+          "SKILL.md": "ed1dfc0d319e7196042249ec9fc0e73f53c77c9320a75e74ff021017cf9d5ea7"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "rg",
+          "mode": "required",
+          "note": "Busca local por caminhos e símbolos."
+        },
+        {
+          "kind": "service",
+          "id": "fontes-primarias",
+          "mode": "conditional"
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "indice-de-documentacao",
+          "mode": "conditional",
+          "note": "Consulte o índice de documentação do projeto quando existir."
+        },
+        {
+          "kind": "resource",
+          "id": "referencias-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte o índice técnico ou as fontes primárias disponíveis."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Buscar no código e nas fontes oficiais adequadas à stack escolhida. A curadoria do ERP pertence ao contexto específico.",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "planning-and-task-breakdown",
+      "type": "skill",
+      "state": "imported",
+      "description": "Divide trabalho em etapas com dependências, verificação e checkpoints.",
+      "source": "skills/planning-and-task-breakdown",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "package_version": "0.6.7",
+        "license": "MIT",
+        "evidence": "Correspondência byte a byte com o pacote local Addy 0.6.7.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/planning-and-task-breakdown/SKILL.md",
+            "sha256": "ea6e7529be29098f3e02c8b3da79c0dfddd56e45eaec1248aefd5fc6a62491a8"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/planning-and-task-breakdown/SKILL.md",
+            "sha256": "ea6e7529be29098f3e02c8b3da79c0dfddd56e45eaec1248aefd5fc6a62491a8"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "4171cf43d1f4bf21bb483fbb9c6ed11ad6db82e3c0a6a81ba5d3b6b8817a036c",
+          "SKILL.md": "79f5bc5c1560ff36ad596ddd711f97adbd010998ad4e2aef794cbcc3fdad7f56",
+          "references/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "modo-planejamento",
+          "mode": "conditional",
+          "note": "Disponibilidade depende do host."
+        },
+        {
+          "kind": "service",
+          "id": "tracker-do-projeto",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "comando-build",
+          "mode": "reference",
+          "note": "A skill menciona /build. Nenhum comando correspondente foi localizado nos clientes examinados."
+        },
+        {
+          "kind": "resource",
+          "id": "criterios-de-conclusao",
+          "mode": "conditional",
+          "note": "Aplique o checklist do projeto quando existir e descreva a verificação observável.",
+          "path": "references/definition-of-done.md",
+          "path_base": "item"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Resolver critérios de conclusão por projeto ou por recurso da skill. Tratar comandos e modos de cliente conforme disponibilidade.",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "incremental-implementation",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Entrega mudanças em partes verificáveis e preserva contratos.",
+      "source": "skills/incremental-implementation",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Correspondência de conteúdo com variante local alterada. Commit da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/incremental-implementation/SKILL.md",
+            "sha256": "0063df8672cb7263f107b570448d1f045250e8f6fc1531f621ee0ef0a776b5b9"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/incremental-implementation/SKILL.md",
+            "sha256": "3a3581e7084a0dc85af420afcc91211a159d3dc46f3d81075a4d53c566b70b80"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "teste-e-build-da-stack",
+          "mode": "required"
+        },
+        {
+          "kind": "tool",
+          "id": "git",
+          "mode": "conditional",
+          "note": "Uso dentro da autorização concedida."
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        },
+        {
+          "kind": "resource",
+          "id": "criterios-de-conclusao",
+          "mode": "conditional",
+          "note": "Aplique o checklist do projeto quando existir e descreva a verificação observável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Desvincular as etapas de implementação e validação do handoff e do checklist compartilhado do ERP."
+      }
+    },
+    {
+      "id": "test-driven-development",
+      "type": "skill",
+      "state": "imported",
+      "description": "Verifica comportamento e regressões com Red–Green–Refactor.",
+      "source": "skills/test-driven-development",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "package_version": "0.6.7",
+        "license": "MIT",
+        "evidence": "Correspondência byte a byte com o pacote local Addy 0.6.7.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/test-driven-development/SKILL.md",
+            "sha256": "440fb3c9b76f4f1b0b564dfbaec19d370beab0167a3e2ab048ce59c5a865ecef"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/test-driven-development/SKILL.md",
+            "sha256": "440fb3c9b76f4f1b0b564dfbaec19d370beab0167a3e2ab048ce59c5a865ecef"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "fbf9fbdad65e8a6e0930927c3300059ac3e95731ae9702eabd1de9c41da91b87",
+          "SKILL.md": "71fdddb96c2c54041fcfbfdaef3c172b202fb9240b609e658d9d82edbed6cad1",
+          "references/testing-patterns.md": "f0bf05acd0edcadc27297ad5b74f104c8103ccfedba1a05cd6d6ae4af8364c56"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "comando-de-teste-da-stack",
+          "mode": "required"
+        },
+        {
+          "kind": "tool",
+          "id": "navegador",
+          "mode": "conditional"
+        },
+        {
+          "kind": "service",
+          "id": "chrome-devtools-mcp",
+          "mode": "reference",
+          "note": "Alternativa para inspeção, disponibilidade não constatada."
+        },
+        {
+          "kind": "agent",
+          "id": "test-engineer",
+          "mode": "conditional"
+        },
+        {
+          "kind": "resource",
+          "id": "padroes-de-teste",
+          "mode": "conditional",
+          "note": "Use os padrões de teste e comandos que a stack realmente oferece.",
+          "path": "references/testing-patterns.md",
+          "path_base": "item"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Manter o ciclo de testes. Resolver testes, fixtures e verificação de navegador de acordo com a stack e o cliente.",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "git-workflow-and-versioning",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Orienta branches, commits e releases conforme autorização.",
+      "source": "skills/git-workflow-and-versioning",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Correspondência de conteúdo com variante local alterada.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/git-workflow-and-versioning/SKILL.md",
+            "sha256": "ae6b8fd9d646db49ff6975ffd0f1b4b2d8224f9e43db28eedc5c13f3caadaeab"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/git-workflow-and-versioning/SKILL.md",
+            "sha256": "0d9427de4fe7443625cb2bf0a0ef09927931f4f740df6890c164dea88876e55f"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "git",
+          "mode": "required"
+        },
+        {
+          "kind": "skill",
+          "id": "incremental-implementation",
+          "mode": "reference"
+        },
+        {
+          "kind": "agent",
+          "id": "code-reviewer",
+          "mode": "reference"
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Consultar a política Git do projeto e a autorização do usuário, com exemplos independentes do ERP."
+      }
+    },
+    {
+      "id": "change-impact",
+      "type": "skill",
+      "state": "imported",
+      "description": "Mapeia consumidores, dados, testes e rollback para uma mudança.",
+      "source": "skills/change-impact",
+      "provenance": {
+        "upstream_repository": "https://github.com/affaan-m/ECC",
+        "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "package_version": "indeterminado",
+        "license": "MIT",
+        "evidence": "Origem fixada no handoff de adoção.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/change-impact/SKILL.md",
+            "sha256": "5a1aebc47229bcd9937ee7368718c1ace25904714527d117a31c3277a24af15e"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "imported_files_sha256": {
+          "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+          "PROVENANCE.md": "999e330a790d9573328f48c484acaa0316bd7410b1cb28d12fd51f1ff64e993e",
+          "SKILL.md": "e4d1531b767aeb5554c1cff5acb4fb442180e627f11eb8f1020dcd90b6d43a89"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "busca-local",
+          "mode": "required"
+        },
+        {
+          "kind": "skill",
+          "id": "metodo-fundido",
+          "mode": "reference"
+        },
+        {
+          "kind": "agent",
+          "id": "test-engineer",
+          "mode": "conditional",
+          "note": "Quando requer validação independente ou de estado persistido."
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Generalizar consumidores, contratos, persistência e rollback. Substituir o exemplo do PDV por exemplos de capacidades do projeto.",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "documentation-and-adrs",
+      "type": "skill",
+      "state": "imported",
+      "description": "Registra decisões arquiteturais, contexto e contratos.",
+      "source": "skills/documentation-and-adrs",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "package_version": "0.6.7",
+        "license": "MIT",
+        "evidence": "Correspondência byte a byte com o pacote local Addy 0.6.7.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/documentation-and-adrs/SKILL.md",
+            "sha256": "b867bb80fb681257c7625ae59a0dfd849b1fc0f0a2f0338e7923f38030df9793"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/documentation-and-adrs/SKILL.md",
+            "sha256": "b867bb80fb681257c7625ae59a0dfd849b1fc0f0a2f0338e7923f38030df9793"
+          }
+        ],
+        "resolution": "imported-group-a",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "df1edb2e05487d0aa6d93c747141e0aed1187f25",
+        "imported_files_sha256": {
+          "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "PROVENANCE.md": "f25f7624ab0a2019ae9db1354acb6d8b74193edd51514b3107ccdd34f5d3bc2c",
+          "SKILL.md": "b867bb80fb681257c7625ae59a0dfd849b1fc0f0a2f0338e7923f38030df9793"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "adr-tools",
+          "mode": "reference"
+        },
+        {
+          "kind": "resource",
+          "id": "convencoes-de-documentacao",
+          "mode": "conditional",
+          "note": "Use a estrutura e a convenção de documentação do projeto."
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-cliente",
+          "mode": "conditional",
+          "note": "Use a convenção de instruções do cliente e do projeto."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Resolver o local de documentação e as instruções do cliente pelo projeto em uso.",
+        "implementation": "imported-pending-client-validation"
+      }
+    },
+    {
+      "id": "progressive-agent-memory",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Organiza recuperação de contexto e retomada pelo handoff.",
+      "source": "skills/progressive-agent-memory",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Adaptação local inspirada em Claude-Mem, Munder Difflin, FreeToken e VoltAgent.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/progressive-agent-memory/SKILL.md",
+            "sha256": "2e1336e679261c26b46d00361fc1a1fafee404747487e5c9c86d52e9c0efd5c3"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "service",
+          "id": "memoria-do-cliente",
+          "mode": "conditional",
+          "note": "Conferir a capacidade real antes de depender dela."
+        },
+        {
+          "kind": "agent",
+          "id": "security-auditor",
+          "mode": "reference"
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        },
+        {
+          "kind": "resource",
+          "id": "verificacao-de-segredos",
+          "mode": "conditional",
+          "note": "Use o scanner autorizado que estiver disponível para o projeto."
+        },
+        {
+          "kind": "resource",
+          "id": "exemplo-de-configuracao",
+          "mode": "conditional",
+          "note": "Use exemplos de configuração sem segredos quando forem necessários."
+        }
+      ],
+      "notes": [
+        "Revisar instruções de handoff específicas de cliente antes de ativar."
+      ],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Remover dependência de módulos, ferramentas e caminhos do ERP. Usar o mecanismo de memória disponível e evidência sem credenciais."
+      }
+    },
+    {
+      "id": "cybersecurity-audit",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Orienta revisão defensiva de autorização, dependências, dados e segredos.",
+      "source": "skills/cybersecurity-audit",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Skill local com referências a OWASP, Sentry e Cloudflare.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/cybersecurity-audit/SKILL.md",
+            "sha256": "4c6f0d40a8ae77868e5754c818d5d0ac9897908108a8477d527e03562ee5f436"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/cybersecurity-audit/SKILL.md",
+            "sha256": "4c6f0d40a8ae77868e5754c818d5d0ac9897908108a8477d527e03562ee5f436"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "scanner-de-segredos",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "git",
+          "mode": "conditional",
+          "note": "Somente inspeção do histórico quando autorizada."
+        },
+        {
+          "kind": "service",
+          "id": "owasp",
+          "mode": "reference"
+        },
+        {
+          "kind": "service",
+          "id": "sentry-security-review",
+          "mode": "reference"
+        },
+        {
+          "kind": "service",
+          "id": "cloudflare-security-audit",
+          "mode": "reference"
+        },
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        }
+      ],
+      "notes": [
+        "A revisão de compatibilidade deve preservar o escopo defensivo do hub."
+      ],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Preservar revisão defensiva. Aplicar autenticação, controle de acesso e checagens de segredos conforme a aplicação."
+      }
+    },
+    {
+      "id": "database-migrations-sql-migrations",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Planeja migrações consistentes, verificáveis e reversíveis.",
+      "source": "skills/database-migrations-sql-migrations",
+      "provenance": {
+        "upstream_repository": "https://github.com/sickn33/agentic-awesome-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Metadado community e correspondência byte a byte com pacote Curated Engineering local.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/database-migrations-sql-migrations/SKILL.md",
+            "sha256": "9063ff09d68aaf0c66d55e683f8fffc41149c7aed85ab19cd73b3adc3c0ca98e"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/database-migrations-sql-migrations/SKILL.md",
+            "sha256": "9063ff09d68aaf0c66d55e683f8fffc41149c7aed85ab19cd73b3adc3c0ca98e"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "guia-de-migracao",
+          "mode": "conditional",
+          "path": "resources/implementation-playbook.md",
+          "note": "Arquivo interno da skill, para cenários compatíveis com a stack.",
+          "path_base": "item"
+        },
+        {
+          "kind": "tool",
+          "id": "sgbd-sql-do-projeto",
+          "mode": "conditional",
+          "note": "Ferramenta de migração e dialeto SQL conforme a stack."
+        },
+        {
+          "kind": "tool",
+          "id": "flyway-ou-alembic",
+          "mode": "conditional",
+          "note": "Apenas quando pertencem ao projeto em análise."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "database-optimizer",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Analisa consultas, índices e planos de execução do SGBD em uso.",
+      "source": "skills/database-optimizer",
+      "provenance": {
+        "upstream_repository": "https://github.com/sickn33/agentic-awesome-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Metadado community e correspondência de conteúdo. Versão de instalação indeterminada.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/database-optimizer/SKILL.md",
+            "sha256": "bf78c7b8bc80a746e98361d1eda1e820e4134a17f03c523695dd8ccb8a46c88f"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/database-optimizer/SKILL.md",
+            "sha256": "bf78c7b8bc80a746e98361d1eda1e820e4134a17f03c523695dd8ccb8a46c88f"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "sgbd-sql-do-projeto",
+          "mode": "conditional",
+          "note": "Acesso autorizado aos recursos de planos e métricas do SGBD em uso."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "n8n-automation",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Orienta leitura e manutenção autorizada de workflows n8n.",
+      "source": "skills/n8n-automation",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Skill própria com instruções de integração dependentes do ambiente.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/n8n-automation/SKILL.md",
+            "sha256": "570a92ed70320d2b6202233d33238127e0567ffbf0ab316c5e75324a57eff433"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "service",
+          "id": "n8n",
+          "mode": "required",
+          "note": "Serviço usado no fluxo de trabalho."
+        },
+        {
+          "kind": "service",
+          "id": "mcp-n8n",
+          "mode": "conditional",
+          "note": "Para inspeção ou execução autorizada de workflows quando a integração estiver disponível."
+        }
+      ],
+      "notes": [
+        "A candidata carrega identificadores e endereços operacionais. Revisar e generalizar antes de qualquer importação."
+      ],
+      "portability": {
+        "target": "project",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Manter padrões e contratos de automação reutilizáveis. Receber a instância e os workflows pelo projeto, com segredos no cliente autorizado.",
+        "implementation": "blocked-pending-sanitization"
+      },
+      "scope": "mrstock"
+    },
+    {
+      "id": "frontend-ui-engineering",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Trabalha componentes, estados, acessibilidade e responsividade na stack em uso.",
+      "source": "skills/frontend-ui-engineering",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/agent-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Correspondência de conteúdo com Addy e referências locais do Front-End Checklist.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/frontend-ui-engineering/SKILL.md",
+            "sha256": "98afd8b9a23efd4200eaf724d822ab97e846636a5aae49a03e3150455908bb6e"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/frontend-ui-engineering/SKILL.md",
+            "sha256": "4d086de2ad67556e3df2f25a2f5b5318d864428f1641dbaebf01589de8557728"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "navegador",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "devtools-ou-axe",
+          "mode": "conditional"
+        },
+        {
+          "kind": "resource",
+          "id": "checklist-de-acessibilidade",
+          "mode": "conditional",
+          "note": "Aplique os critérios de acessibilidade relevantes à interface."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Escolher framework, biblioteca e regras de estados conforme a interface. Ter checklist de acessibilidade que possa ser usado nos dois clientes."
+      }
+    },
+    {
+      "id": "design-system",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Orienta arquitetura de tokens, componentes e identidade visual.",
+      "source": "skills/design-system",
+      "provenance": {
+        "upstream_repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "upstream_commit": "indeterminado",
+        "package_version": "1.0.0",
+        "license": "MIT",
+        "evidence": "ClaudeKit v1.0.0 declarado no arquivo. Repositório da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/design-system/SKILL.md",
+            "sha256": "602b3b39184f9d6de356487ea0bd99821f2f4fe9439d07dcbe912e5f953b2fe3"
+          },
+          {
+            "scope": "mrstock-aninhada",
+            "snapshot_path": "legado/mrstock/.agents/.agents/skills/design-system/SKILL.md",
+            "sha256": "602b3b39184f9d6de356487ea0bd99821f2f4fe9439d07dcbe912e5f953b2fe3"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "v2.13.0"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "arquitetura-de-tokens",
+          "mode": "required",
+          "path": "references/token-architecture.md",
+          "note": "Arquivo interno da skill.",
+          "path_base": "item"
+        },
+        {
+          "kind": "resource",
+          "id": "design-system-data",
+          "mode": "conditional",
+          "path": "data/",
+          "path_base": "item",
+          "note": "Subdiretório que acompanha a skill."
+        },
+        {
+          "kind": "resource",
+          "id": "design-system-references",
+          "mode": "conditional",
+          "path": "references/",
+          "path_base": "item",
+          "note": "Subdiretório que acompanha a skill."
+        },
+        {
+          "kind": "resource",
+          "id": "design-system-scripts",
+          "mode": "conditional",
+          "path": "scripts/",
+          "path_base": "item",
+          "note": "Subdiretório que acompanha a skill."
+        },
+        {
+          "kind": "resource",
+          "id": "design-system-templates",
+          "mode": "conditional",
+          "path": "templates/",
+          "path_base": "item",
+          "note": "Subdiretório que acompanha a skill."
+        },
+        {
+          "kind": "tool",
+          "id": "node",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "python",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "pytest",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "tailwind-e-chartjs",
+          "mode": "conditional"
+        },
+        {
+          "kind": "service",
+          "id": "pexels-ou-unsplash",
+          "mode": "conditional"
+        },
+        {
+          "kind": "resource",
+          "id": "guia-de-marca",
+          "mode": "conditional",
+          "note": "Use as diretrizes do projeto para o fluxo de apresentação, quando fornecidas."
+        },
+        {
+          "kind": "resource",
+          "id": "tokens-de-design",
+          "mode": "conditional",
+          "note": "Receba os tokens da identidade visual por parâmetro ou referência do projeto."
+        },
+        {
+          "kind": "resource",
+          "id": "recursos-de-apresentacao",
+          "mode": "conditional",
+          "note": "Use recursos de animação adequados à apresentação solicitada."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Receber tokens e marca de entrada, com fluxos opcionais para slides e ferramentas. Desvincular referências de clientes e do ERP."
+      }
+    },
+    {
+      "id": "web-quality-skills",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Verifica acessibilidade, desempenho, SEO e qualidade frontend.",
+      "source": "skills/web-quality-skills",
+      "provenance": {
+        "upstream_repository": "https://github.com/addyosmani/web-quality-skills",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Adaptação local com Front-End Checklist de David Dias e Taste Skill.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/web-quality-skills/SKILL.md",
+            "sha256": "7d9b52c60a78a89532669af629eb33367c905d4eaaf5925ce2996a4332fa2a8f"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "navegador",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "lighthouse",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "php-ou-node",
+          "mode": "conditional"
+        },
+        {
+          "kind": "resource",
+          "id": "verificacao-de-segredos",
+          "mode": "conditional",
+          "note": "Use o scanner autorizado que estiver disponível para o projeto."
+        },
+        {
+          "kind": "resource",
+          "id": "estilos-do-projeto",
+          "mode": "conditional",
+          "note": "Localize as folhas de estilo usadas pela interface em análise."
+        },
+        {
+          "kind": "resource",
+          "id": "configuracao-do-servidor",
+          "mode": "conditional",
+          "note": "Consulte somente a configuração aplicável ao servidor do projeto."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Descobrir os estilos, servidor, navegador e comandos da aplicação em análise."
+      }
+    },
+    {
+      "id": "creative-motion-engineering",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Orienta microinterações, animação e movimento reduzido.",
+      "source": "skills/creative-motion-engineering",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Skill local baseada em Anime.js.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/creative-motion-engineering/SKILL.md",
+            "sha256": "f1807350badeb16031cf91afc90aaf1b489543f6d5ed787aeb37b1befeb15d17"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "animejs",
+          "mode": "conditional",
+          "note": "Conferir a API v3/v4 efetivamente usada."
+        },
+        {
+          "kind": "tool",
+          "id": "navegador",
+          "mode": "conditional"
+        },
+        {
+          "kind": "tool",
+          "id": "gsap-ou-framer-motion",
+          "mode": "reference"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Tratar a biblioteca de movimento como escolha do projeto e trocar exemplos de balcão e confirmação fiscal por interações genéricas."
+      }
+    },
+    {
+      "id": "shuorenhua",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Edita linguagem artificial preservando fatos e voz.",
+      "source": "skills/shuorenhua",
+      "provenance": {
+        "upstream_repository": "https://github.com/MrGeDiao/shuorenhua",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Fonte declarada no frontmatter local.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/shuorenhua/SKILL.md",
+            "sha256": "436e6bbe5782a7be9837b9be0b5dea06b9d2e54bff40ee31e5737768bbaf2a77"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "guia-editorial",
+          "mode": "reference",
+          "path": "references/editing-guide.md",
+          "path_base": "item"
+        },
+        {
+          "kind": "resource",
+          "id": "exemplos-editoriais",
+          "mode": "reference",
+          "path": "references/examples.md",
+          "path_base": "item"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Manter revisão editorial e voz em PT-BR. Receber terminologia e nomes do projeto em uso."
+      }
+    },
+    {
+      "id": "paperthin",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Revisa concisão, clareza e argumentação.",
+      "source": "skills/paperthin",
+      "provenance": {
+        "upstream_repository": "https://github.com/LilMGenius/paperthin",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Fonte declarada no frontmatter local.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/paperthin/SKILL.md",
+            "sha256": "24738a74128c342718e863f9a0654281d19edca4abd6dc58fd08f457c7c7e745"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "guias-de-edicao",
+          "mode": "reference",
+          "path": "references/",
+          "note": "Guias aim, debloat, dedash, feynman e hate são materiais internos. Menções com barra ganharão rota conforme suporte do cliente.",
+          "path_base": "item"
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "officecli-docx",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Cria e edita documentos Word gerais.",
+      "source": "skills/officecli-docx",
+      "provenance": {
+        "upstream_repository": "https://github.com/iOfficeAI/OfficeCLI",
+        "upstream_commit": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "package_version": "indeterminado",
+        "license": "Apache-2.0",
+        "evidence": "Família OfficeCLI documentada. Pin da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/officecli-docx/SKILL.md",
+            "sha256": "34b3ef667e638a82a62be6452460f141b3e5b8ced66ab9568a45a742b7a8915e"
+          },
+          {
+            "scope": "codex-pessoal",
+            "snapshot_path": "legado/perfil-codex/.agents/skills/officecli-docx/SKILL.md",
+            "sha256": "c8f04f2c43e90acbcef0069403908b95cc1ace95261615cde64845db686b7180"
+          },
+          {
+            "scope": "claude-pessoal",
+            "snapshot_path": "legado/perfil-claude/.claude/skills/officecli-docx/SKILL.md",
+            "sha256": "c8f04f2c43e90acbcef0069403908b95cc1ace95261615cde64845db686b7180"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent",
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "officecli",
+          "mode": "required",
+          "note": "Executável da ferramenta. A skill genérica officecli fica como referência opcional."
+        },
+        {
+          "kind": "tool",
+          "id": "shell-e-jq",
+          "mode": "conditional",
+          "note": "Usados pelos exemplos de automação. Adaptar ao shell instalado antes de executar."
+        },
+        {
+          "kind": "tool",
+          "id": "word-ou-wps",
+          "mode": "conditional",
+          "note": "Visualizador de destino para confirmar o resultado renderizado."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli-academic-paper",
+          "mode": "reference",
+          "note": "Encaminhamento para formatação acadêmica."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli",
+          "mode": "reference",
+          "note": "Guia genérico opcional, fora do catálogo. A dependência obrigatória é o executável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "officecli-academic-paper",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Aplica formatação acadêmica e valida a paginação.",
+      "source": "skills/officecli-academic-paper",
+      "provenance": {
+        "upstream_repository": "https://github.com/iOfficeAI/OfficeCLI",
+        "upstream_commit": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "package_version": "indeterminado",
+        "license": "Apache-2.0",
+        "evidence": "Família OfficeCLI documentada. Pin da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/officecli-academic-paper/SKILL.md",
+            "sha256": "2f0b380fe95aafb3be5dbc87f60f681f3fea858f04f578b8ff11cbd12a862141"
+          },
+          {
+            "scope": "codex-pessoal",
+            "snapshot_path": "legado/perfil-codex/.agents/skills/officecli-academic-paper/SKILL.md",
+            "sha256": "2f0b380fe95aafb3be5dbc87f60f681f3fea858f04f578b8ff11cbd12a862141"
+          },
+          {
+            "scope": "claude-pessoal",
+            "snapshot_path": "legado/perfil-claude/.claude/skills/officecli-academic-paper/SKILL.md",
+            "sha256": "2f0b380fe95aafb3be5dbc87f60f681f3fea858f04f578b8ff11cbd12a862141"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+      },
+      "dependencies": [
+        {
+          "kind": "skill",
+          "id": "officecli-docx",
+          "mode": "required",
+          "note": "Skill base herdada."
+        },
+        {
+          "kind": "tool",
+          "id": "officecli",
+          "mode": "required",
+          "note": "Executável da ferramenta. A skill genérica officecli fica como referência opcional."
+        },
+        {
+          "kind": "tool",
+          "id": "shell-e-jq",
+          "mode": "conditional",
+          "note": "Usados pelos exemplos de automação. Adaptar ao shell instalado antes de executar."
+        },
+        {
+          "kind": "tool",
+          "id": "word-ou-wps",
+          "mode": "conditional",
+          "note": "Visualizador de destino para confirmar o resultado renderizado."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli",
+          "mode": "reference",
+          "note": "Guia genérico opcional, fora do catálogo. A dependência obrigatória é o executável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "officecli-pptx",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Cria e valida apresentações PowerPoint.",
+      "source": "skills/officecli-pptx",
+      "provenance": {
+        "upstream_repository": "https://github.com/iOfficeAI/OfficeCLI",
+        "upstream_commit": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "package_version": "indeterminado",
+        "license": "Apache-2.0",
+        "evidence": "Família OfficeCLI documentada. Pin da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/officecli-pptx/SKILL.md",
+            "sha256": "ef64528af0d1c807f19f41955602079fc42b71a0bdbf8338c86ebf293772b2c6"
+          },
+          {
+            "scope": "codex-pessoal",
+            "snapshot_path": "legado/perfil-codex/.agents/skills/officecli-pptx/SKILL.md",
+            "sha256": "ef64528af0d1c807f19f41955602079fc42b71a0bdbf8338c86ebf293772b2c6"
+          },
+          {
+            "scope": "claude-pessoal",
+            "snapshot_path": "legado/perfil-claude/.claude/skills/officecli-pptx/SKILL.md",
+            "sha256": "ef64528af0d1c807f19f41955602079fc42b71a0bdbf8338c86ebf293772b2c6"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed",
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "officecli",
+          "mode": "required",
+          "note": "Executável da ferramenta. A skill genérica officecli fica como referência opcional."
+        },
+        {
+          "kind": "tool",
+          "id": "shell-e-jq",
+          "mode": "conditional",
+          "note": "Usados pelos exemplos de automação. Adaptar ao shell instalado antes de executar."
+        },
+        {
+          "kind": "tool",
+          "id": "powerpoint-ou-wps",
+          "mode": "conditional",
+          "note": "Visualizador de destino para confirmar o resultado renderizado."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli",
+          "mode": "reference",
+          "note": "Guia genérico opcional, fora do catálogo. A dependência obrigatória é o executável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "officecli-xlsx",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Trabalha com planilhas, fórmulas, gráficos e tabelas.",
+      "source": "skills/officecli-xlsx",
+      "provenance": {
+        "upstream_repository": "https://github.com/iOfficeAI/OfficeCLI",
+        "upstream_commit": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "package_version": "indeterminado",
+        "license": "Apache-2.0",
+        "evidence": "Família OfficeCLI documentada. Pin da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/officecli-xlsx/SKILL.md",
+            "sha256": "564c3e0c709e12976024c6484b956b0f12999a951b0b4224c1a3eed82ff4052f"
+          },
+          {
+            "scope": "codex-pessoal",
+            "snapshot_path": "legado/perfil-codex/.agents/skills/officecli-xlsx/SKILL.md",
+            "sha256": "2acfca80cb4d88f15e091b8fb0f22e40699526fa08c9d67767a044b4ce2eeb42"
+          },
+          {
+            "scope": "claude-pessoal",
+            "snapshot_path": "legado/perfil-claude/.claude/skills/officecli-xlsx/SKILL.md",
+            "sha256": "2acfca80cb4d88f15e091b8fb0f22e40699526fa08c9d67767a044b4ce2eeb42"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent",
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "officecli",
+          "mode": "required",
+          "note": "Executável da ferramenta. A skill genérica officecli fica como referência opcional."
+        },
+        {
+          "kind": "tool",
+          "id": "shell-e-jq",
+          "mode": "conditional",
+          "note": "Usados pelos exemplos de automação. Adaptar ao shell instalado antes de executar."
+        },
+        {
+          "kind": "tool",
+          "id": "python",
+          "mode": "conditional",
+          "note": "Roteiros de lote."
+        },
+        {
+          "kind": "tool",
+          "id": "excel-ou-wps",
+          "mode": "conditional",
+          "note": "Visualizador de destino para confirmar o resultado renderizado."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli",
+          "mode": "reference",
+          "note": "Guia genérico opcional, fora do catálogo. A dependência obrigatória é o executável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "officecli-data-dashboard",
+      "type": "skill",
+      "state": "proposed",
+      "description": "Monta painéis de indicadores em Excel.",
+      "source": "skills/officecli-data-dashboard",
+      "provenance": {
+        "upstream_repository": "https://github.com/iOfficeAI/OfficeCLI",
+        "upstream_commit": "fecece3ee6054f419d2e8ecca899d7498142d417",
+        "package_version": "indeterminado",
+        "license": "Apache-2.0",
+        "evidence": "Família OfficeCLI documentada. Pin da cópia indeterminado.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.agents/skills/officecli-data-dashboard/SKILL.md",
+            "sha256": "e9342644281a4186e933fbc9dda9afe8c8f9c6fddf418b3666746e862b7d7455"
+          },
+          {
+            "scope": "codex-pessoal",
+            "snapshot_path": "legado/perfil-codex/.agents/skills/officecli-data-dashboard/SKILL.md",
+            "sha256": "4fd30ddf973d68c9a2107218aa64fe6c666cc7e6e9b6614d3f91465f4cdc98c9"
+          },
+          {
+            "scope": "claude-pessoal",
+            "snapshot_path": "legado/perfil-claude/.claude/skills/officecli-data-dashboard/SKILL.md",
+            "sha256": "4fd30ddf973d68c9a2107218aa64fe6c666cc7e6e9b6614d3f91465f4cdc98c9"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "divergent",
+        "upstream_ref": "fecece3ee6054f419d2e8ecca899d7498142d417"
+      },
+      "dependencies": [
+        {
+          "kind": "skill",
+          "id": "officecli-xlsx",
+          "mode": "required",
+          "note": "Skill base herdada."
+        },
+        {
+          "kind": "tool",
+          "id": "officecli",
+          "mode": "required",
+          "note": "Executável da ferramenta. A skill genérica officecli fica como referência opcional."
+        },
+        {
+          "kind": "tool",
+          "id": "validacao-json",
+          "mode": "required",
+          "note": "Verificações de painel ilustradas com jq ou equivalente."
+        },
+        {
+          "kind": "tool",
+          "id": "shell-e-jq",
+          "mode": "conditional",
+          "note": "Usados pelos exemplos de automação. Adaptar ao shell instalado antes de executar."
+        },
+        {
+          "kind": "tool",
+          "id": "excel-ou-wps",
+          "mode": "conditional",
+          "note": "Visualizador de destino para confirmar o resultado renderizado."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli-financial-model",
+          "mode": "reference",
+          "note": "Encaminhamento externo para projeções financeiras."
+        },
+        {
+          "kind": "skill",
+          "id": "officecli",
+          "mode": "reference",
+          "note": "Guia genérico opcional, fora do catálogo. A dependência obrigatória é o executável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "no-project-binding-observed"
+      }
+    },
+    {
+      "id": "docs-researcher",
+      "type": "agent",
+      "state": "proposed",
+      "description": "Pesquisa documentação primária e código da versão efetiva, em leitura.",
+      "source": "agents/docs-researcher.md",
+      "provenance": {
+        "upstream_repository": "https://github.com/affaan-m/ECC",
+        "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "package_version": "indeterminado",
+        "license": "MIT",
+        "evidence": "Perfil do ECC adaptado no handoff de adoção.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.codex/agents/docs-researcher.toml",
+            "sha256": "8f4f7b0b3d308adc1f49a347574e69c9ea8e33160f042d1adc3fd97c6529fe04"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "service",
+          "id": "fontes-primarias",
+          "mode": "required",
+          "note": "Serviço de busca ou acesso direto a documentação oficial, conforme cliente."
+        },
+        {
+          "kind": "tool",
+          "id": "leitura-de-codigo",
+          "mode": "required"
+        },
+        {
+          "kind": "agent",
+          "id": "test-engineer",
+          "mode": "conditional",
+          "note": "A instrução original encaminha testes a um agente de QA sem fixar um ID."
+        }
+      ],
+      "notes": [
+        "Candidata TOML do Codex. A definição canônica e a adaptação do Claude Code estão pendentes."
+      ],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Verificar fonte primária e versão de qualquer stack. Revisar as definições de agente dos dois clientes."
+      }
+    },
+    {
+      "id": "code-reviewer",
+      "type": "agent",
+      "state": "proposed",
+      "description": "Confere correção, regressões e evidências de uma alteração.",
+      "source": "agents/code-reviewer.md",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Perfil local do MrStock.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.codex/agents/code-reviewer.toml",
+            "sha256": "1e1f511dff7fd80bdb8fb53973286d038706d3f8c92f810c9cd1099c375c3ec3"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Usar as regras e o escopo de revisão do projeto, com aceite mensurável."
+      }
+    },
+    {
+      "id": "test-engineer",
+      "type": "agent",
+      "state": "proposed",
+      "description": "Planeja e verifica comportamento com evidência observável.",
+      "source": "agents/test-engineer.md",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Perfil local do MrStock.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.codex/agents/test-engineer.toml",
+            "sha256": "42f3177e02922bf930c874d46cc819a5484ba39f06da48d02fdf94dc5e242035"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Escolher pontos de entrada, ferramentas, fixtures e critérios conforme a stack."
+      }
+    },
+    {
+      "id": "security-auditor",
+      "type": "agent",
+      "state": "proposed",
+      "description": "Revisa autorização, exposição de dados e limites de confiança.",
+      "source": "agents/security-auditor.md",
+      "provenance": {
+        "upstream_repository": "indeterminado",
+        "upstream_commit": "indeterminado",
+        "package_version": "indeterminado",
+        "license": "indeterminado",
+        "evidence": "Perfil local do MrStock.",
+        "legacy_candidates": [
+          {
+            "scope": "mrstock",
+            "snapshot_path": "legado/mrstock/.codex/agents/security-auditor.toml",
+            "sha256": "1fce334e610afa240047bf35a85d44462d8bc1234962013700945964737fdec7"
+          }
+        ],
+        "resolution": "pending-review",
+        "variant_status": "one-content-observed"
+      },
+      "dependencies": [
+        {
+          "kind": "resource",
+          "id": "instrucoes-do-projeto",
+          "mode": "conditional",
+          "note": "Consulte as instruções presentes no workspace e as autorizações da tarefa."
+        },
+        {
+          "kind": "resource",
+          "id": "protocolo-de-entrega",
+          "mode": "conditional",
+          "note": "Siga o protocolo de entrega do projeto quando existir. Caso contrário, entregue um resumo verificável."
+        },
+        {
+          "kind": "skill",
+          "id": "cybersecurity-audit",
+          "mode": "reference",
+          "note": "Referência do perfil original para revisão defensiva."
+        }
+      ],
+      "notes": [],
+      "portability": {
+        "target": "universal",
+        "legacy_review": "adaptation-required",
+        "adaptation": "Mapear autorização, sessões e dados conforme a aplicação, com inspeção defensiva."
+      }
+    }
+  ]
+}

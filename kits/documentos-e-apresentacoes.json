@@ -1,0 +1,14 @@
+{
+  "id": "documentos-e-apresentacoes",
+  "purpose": "Produzir e revisar documentos, apresentações e planilhas.",
+  "when_to_use": "Trabalho que exige documento, apresentação, planilha ou painel de indicadores.",
+  "activation": "on-demand",
+  "items": [
+    "officecli-docx",
+    "officecli-academic-paper",
+    "officecli-pptx",
+    "officecli-xlsx",
+    "officecli-data-dashboard"
+  ],
+  "dependencies": []
+}

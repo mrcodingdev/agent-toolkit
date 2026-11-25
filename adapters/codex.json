@@ -1,0 +1,22 @@
+{
+  "id": "codex",
+  "skill_directory": ".agents/skills",
+  "agent_directory": ".codex/agents",
+  "agent_extension": ".toml",
+  "other_project_skill_directories": [
+    ".codex/skills"
+  ],
+  "standard_user_skill_directories": [
+    "~/.agents/skills",
+    "~/.codex/skills"
+  ],
+  "manual_invocation": {
+    "file": "agents/openai.yaml",
+    "field": "policy.allow_implicit_invocation",
+    "value": false
+  },
+  "documentation": [
+    "https://learn.chatgpt.com/docs/build-skills",
+    "https://learn.chatgpt.com/docs/agent-configuration/subagents"
+  ]
+}

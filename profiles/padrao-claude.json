@@ -1,0 +1,8 @@
+{
+  "id": "padrao-claude",
+  "adapter": "claude-code",
+  "kits": [
+    "nucleo"
+  ],
+  "scope": "project"
+}

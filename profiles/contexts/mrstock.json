@@ -1,0 +1,388 @@
+{
+  "id": "mrstock",
+  "purpose": "Preservar referências e convenções do projeto concluído, para consulta e simulação sob escolha explícita.",
+  "resources_by_item": {
+    "metodo-fundido": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "required",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "solid-system",
+        "mode": "conditional",
+        "path": "docs/contexto/CATALOGO_COMPONENTES_MRSTOCK.md",
+        "note": "Referência externa ao pacote, usada no roteiro de frontend.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "curadoria-mrstock",
+        "mode": "conditional",
+        "path": "docs/contexto/CURADORIA_CODEX.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "spec-driven-development": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "required",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "curadoria-mrstock",
+        "mode": "reference",
+        "path": "docs/contexto/CURADORIA_CODEX.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "search-first": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "indice-docs-mrstock",
+        "mode": "required",
+        "path": "docs/README.md",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "curadoria-mrstock",
+        "mode": "conditional",
+        "path": "docs/contexto/CURADORIA_CODEX.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "planning-and-task-breakdown": [
+      {
+        "kind": "resource",
+        "id": "definition-of-done",
+        "mode": "required",
+        "path": ".agents/references/definition-of-done.md",
+        "note": "O link relativo da skill depende de uma referência compartilhada fora da pasta da skill.",
+        "path_base": "project"
+      }
+    ],
+    "incremental-implementation": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "required",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "definition-of-done",
+        "mode": "required",
+        "path": ".agents/references/definition-of-done.md",
+        "note": "O link relativo da skill depende de uma referência compartilhada fora da pasta da skill.",
+        "path_base": "project"
+      }
+    ],
+    "test-driven-development": [
+      {
+        "kind": "resource",
+        "id": "testing-patterns",
+        "mode": "reference",
+        "path": ".agents/references/testing-patterns.md",
+        "note": "O link relativo depende da referência compartilhada.",
+        "path_base": "project"
+      }
+    ],
+    "git-workflow-and-versioning": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "reference",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "change-impact": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "conditional",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "documentation-and-adrs": [
+      {
+        "kind": "resource",
+        "id": "convencao-de-documentacao",
+        "mode": "required",
+        "path": "docs/README.md",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "claude-md-do-projeto",
+        "mode": "reference",
+        "path": "CLAUDE.md",
+        "note": "Citado pela skill. O arquivo não existe no MrStock.",
+        "path_base": "project"
+      }
+    ],
+    "progressive-agent-memory": [
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "required",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "scanner-segredos-mrstock",
+        "mode": "conditional",
+        "path": ".agents/scripts/pre_commit_secrets_shield.py",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "env-example-mrstock",
+        "mode": "conditional",
+        "path": ".env.example",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "historico-vendas-mrstock",
+        "mode": "reference",
+        "path": "vendas/historico.php",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "logs-mrstock",
+        "mode": "reference",
+        "path": "relatorios/logs.php",
+        "path_base": "project"
+      }
+    ],
+    "cybersecurity-audit": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      }
+    ],
+    "frontend-ui-engineering": [
+      {
+        "kind": "resource",
+        "id": "accessibility-checklist",
+        "mode": "reference",
+        "path": ".agents/references/accessibility-checklist.md",
+        "note": "O link relativo depende da referência compartilhada.",
+        "path_base": "project"
+      }
+    ],
+    "design-system": [
+      {
+        "kind": "resource",
+        "id": "guia-marca-para-slides",
+        "mode": "conditional",
+        "path": "docs/brand-guidelines.md",
+        "note": "Entrada ausente no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "tokens-json-para-slides",
+        "mode": "conditional",
+        "path": "assets/design-tokens.json",
+        "note": "Entrada ausente no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "tokens-css-para-slides",
+        "mode": "conditional",
+        "path": "assets/design-tokens.css",
+        "note": "Entrada ausente no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "animacoes-para-slides",
+        "mode": "conditional",
+        "path": "assets/css/slide-animations.css",
+        "note": "Entrada ausente no MrStock.",
+        "path_base": "project"
+      }
+    ],
+    "web-quality-skills": [
+      {
+        "kind": "resource",
+        "id": "scanner-segredos-mrstock",
+        "mode": "conditional",
+        "path": ".agents/scripts/pre_commit_secrets_shield.py",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "css-mrstock",
+        "mode": "conditional",
+        "path": "css/style.min.css",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "htaccess-mrstock",
+        "mode": "conditional",
+        "path": ".htaccess",
+        "path_base": "project"
+      }
+    ],
+    "code-reviewer": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "conditional",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "test-engineer": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "conditional",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ],
+    "security-auditor": [
+      {
+        "kind": "resource",
+        "id": "instrucoes-mrstock",
+        "mode": "required",
+        "path": "AGENTS.md",
+        "note": "Caminho da raiz do projeto, validado no MrStock.",
+        "path_base": "project"
+      },
+      {
+        "kind": "resource",
+        "id": "protocolo-handoff",
+        "mode": "conditional",
+        "path": "docs/handoffs/README.md",
+        "note": "Caminho da raiz do projeto.",
+        "path_base": "project"
+      }
+    ]
+  },
+  "notes_by_item": {
+    "metodo-fundido": [
+      "As regras comerciais, o catálogo do Solid System e os protocolos de QA são referências deste contexto."
+    ],
+    "spec-driven-development": [
+      "Os exemplos de aceite do PDV podem ser consultados ao estudar este projeto."
+    ],
+    "search-first": [
+      "A curadoria documenta a stack PHP, PDO e MySQL usada neste contexto."
+    ],
+    "change-impact": [
+      "Os exemplos de impacto do PDV, estoque e relatórios são específicos deste projeto."
+    ],
+    "progressive-agent-memory": [
+      "Estrutura de handoff e módulos observados nesta cópia histórica."
+    ],
+    "n8n-automation": [
+      "As configurações de instância são externas ao hub. O contexto registra apenas a necessidade de revisão do material de origem."
+    ],
+    "design-system": [
+      "As entradas de slides indicadas na candidata estavam ausentes neste projeto."
+    ],
+    "docs-researcher": [
+      "A candidata pesquisava versões de PHP, PDO, MySQL/MariaDB e Bootstrap do MrStock em XAMPP e Hostinger."
+    ]
+  },
+  "optional_items": [
+    "n8n-automation"
+  ]
+}

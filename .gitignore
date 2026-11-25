@@ -1,0 +1,4 @@
+/out/
+/.agent-toolkit.local.json
+.env
+.env.*

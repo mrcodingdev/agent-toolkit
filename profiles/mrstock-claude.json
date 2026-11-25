@@ -1,0 +1,9 @@
+{
+  "id": "mrstock-claude",
+  "adapter": "claude-code",
+  "kits": [
+    "nucleo"
+  ],
+  "scope": "project",
+  "project_context": "mrstock"
+}

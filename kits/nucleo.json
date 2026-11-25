@@ -1,0 +1,13 @@
+{
+  "id": "nucleo",
+  "purpose": "Esclarecer requisitos, diagnosticar falhas, pesquisar soluções e coordenar mudanças.",
+  "when_to_use": "Trabalho cotidiano em um projeto, conforme o risco e o alcance do pedido.",
+  "activation": "default-in-profile",
+  "items": [
+    "metodo-fundido",
+    "spec-driven-development",
+    "debugging-and-error-recovery",
+    "search-first"
+  ],
+  "dependencies": []
+}
