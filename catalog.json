@@ -1818,9 +1818,12 @@
     {
       "id": "docs-researcher",
       "type": "agent",
-      "state": "proposed",
-      "description": "Pesquisa documentação primária e código da versão efetiva, em leitura.",
-      "source": "agents/docs-researcher.md",
+      "state": "imported",
+      "description": "Pesquise documentação primária e confira compatibilidade com a versão efetiva de uma API, biblioteca ou ferramenta.",
+      "sources_by_adapter": {
+        "codex": "agents/codex/docs-researcher.toml",
+        "claude-code": "agents/claude-code/docs-researcher.md"
+      },
       "provenance": {
         "upstream_repository": "https://github.com/affaan-m/ECC",
         "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
@@ -1834,8 +1837,12 @@
             "sha256": "8f4f7b0b3d308adc1f49a347574e69c9ea8e33160f042d1adc3fd97c6529fe04"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "adapted-for-hub",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "agents/codex/docs-researcher.toml": "e80eee49c5240723e0944cb49d74caf6688897802ff4a60440132facaf9625ed",
+          "agents/claude-code/docs-researcher.md": "a8b395762df7ada664a453e52d01e04145f026357d27739a81e7584e171eb867"
+        }
       },
       "dependencies": [
         {
@@ -1853,11 +1860,11 @@
           "kind": "agent",
           "id": "test-engineer",
           "mode": "conditional",
-          "note": "A instrução original encaminha testes a um agente de QA sem fixar um ID."
+          "note": "Se a pesquisa depender de validação prática, o agente principal pode encaminhá-la ao test-engineer."
         }
       ],
       "notes": [
-        "Candidata TOML do Codex. A definição canônica e a adaptação do Claude Code estão pendentes."
+        "Definições do hub redigidas a partir do papel do perfil legado."
       ],
       "portability": {
         "target": "universal",
@@ -1868,9 +1875,12 @@
     {
       "id": "code-reviewer",
       "type": "agent",
-      "state": "proposed",
-      "description": "Confere correção, regressões e evidências de uma alteração.",
-      "source": "agents/code-reviewer.md",
+      "state": "imported",
+      "description": "Revise alterações em busca de defeitos, regressões, desvios do aceite e lacunas de validação.",
+      "sources_by_adapter": {
+        "codex": "agents/codex/code-reviewer.toml",
+        "claude-code": "agents/claude-code/code-reviewer.md"
+      },
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
@@ -1884,8 +1894,12 @@
             "sha256": "1e1f511dff7fd80bdb8fb53973286d038706d3f8c92f810c9cd1099c375c3ec3"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "adapted-for-hub",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "agents/codex/code-reviewer.toml": "e44295c9504ce363661dad279e9e10d2fd9a818db239beee6ecf32392d76c1c9",
+          "agents/claude-code/code-reviewer.md": "679352394d284b0698e2a8f09e7b2298c110c8ca51216cdd285fe2eef0e724b8"
+        }
       },
       "dependencies": [
         {
@@ -1911,9 +1925,12 @@
     {
       "id": "test-engineer",
       "type": "agent",
-      "state": "proposed",
-      "description": "Planeja e verifica comportamento com evidência observável.",
-      "source": "agents/test-engineer.md",
+      "state": "imported",
+      "description": "Planeje e verifique testes de aceitação independentes com foco em fronteiras, regressões e estado persistido.",
+      "sources_by_adapter": {
+        "codex": "agents/codex/test-engineer.toml",
+        "claude-code": "agents/claude-code/test-engineer.md"
+      },
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
@@ -1927,8 +1944,12 @@
             "sha256": "42f3177e02922bf930c874d46cc819a5484ba39f06da48d02fdf94dc5e242035"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "adapted-for-hub",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "agents/codex/test-engineer.toml": "79173e64f746846cf2fca190a0d93a526e60c3d55df605654a30ee08f05c3088",
+          "agents/claude-code/test-engineer.md": "935af4e0ddcd36c6c4ddb884e89c1042c4ba7d7be38948b766337c281378ab98"
+        }
       },
       "dependencies": [
         {
@@ -1954,9 +1975,12 @@
     {
       "id": "security-auditor",
       "type": "agent",
-      "state": "proposed",
-      "description": "Revisa autorização, exposição de dados e limites de confiança.",
-      "source": "agents/security-auditor.md",
+      "state": "imported",
+      "description": "Revise defensivamente controles de autorização, sessão, exposição de dados e limites de confiança.",
+      "sources_by_adapter": {
+        "codex": "agents/codex/security-auditor.toml",
+        "claude-code": "agents/claude-code/security-auditor.md"
+      },
       "provenance": {
         "upstream_repository": "indeterminado",
         "upstream_commit": "indeterminado",
@@ -1970,8 +1994,12 @@
             "sha256": "1fce334e610afa240047bf35a85d44462d8bc1234962013700945964737fdec7"
           }
         ],
-        "resolution": "pending-review",
-        "variant_status": "one-content-observed"
+        "resolution": "adapted-for-hub",
+        "variant_status": "one-content-observed",
+        "imported_files_sha256": {
+          "agents/codex/security-auditor.toml": "13bab30af3a17c4f0f56534d955a200914f0cdbbd49c60960427aea91dd46948",
+          "agents/claude-code/security-auditor.md": "256d276de79074a385eeb4042fec0284d00b3621922c15533dd673af07a077e7"
+        }
       },
       "dependencies": [
         {

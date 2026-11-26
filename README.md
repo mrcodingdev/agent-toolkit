@@ -1,6 +1,6 @@
 # agent-toolkit
 
-Hub privado com [26 skills](catalog.json) para Codex e Claude Code. São 25 em seis kits e uma opção de n8n no contexto MrStock.
+Hub privado com [26 skills e quatro agentes opcionais](catalog.json) para Codex e Claude Code. São 25 em seis kits e uma opção de n8n no contexto MrStock.
 
 ## Instale ou atualize em um projeto
 
@@ -16,7 +16,7 @@ Hub privado com [26 skills](catalog.json) para Codex e Claude Code. São 25 em s
 
 Para Claude Code, troque o perfil para `padrao-claude`. O destino é `.agents/skills` no Codex e `.claude/skills` no Claude Code. Ao editar uma skill no hub, repita `-Apply` em cada projeto. Cópias intactas são atualizadas, cópias iguais são mantidas e cópias editadas ou sem marcador são bloqueadas. A seleção de kits não remove skills instaladas anteriormente. O modo padrão é somente leitura. `-AsJson` facilita a inspeção do plano.
 
-O script aplica pastas de skills e seus arquivos auxiliares. Os agentes propostos aparecem para consulta, sem cópia. O catálogo registra hashes das versões importadas. Cada marcador de destino registra o conteúdo efetivamente aplicado.
+O script aplica pastas de skills e seus arquivos auxiliares. Os agentes aparecem no plano para instalação manual. O catálogo registra hashes das versões importadas. Cada marcador de destino registra o conteúdo efetivamente aplicado.
 
 ## Escolha os kits
 
@@ -33,6 +33,22 @@ Os perfis padrão selecionam o Núcleo. `-Kits` substitui a lista do perfil para
 
 O n8n só entra no plano com um perfil MrStock e `-IncludeContextItems`. URLs e identificadores operacionais ficam fora do hub.
 
+## Instale agentes opcionais
+
+| Agente | Kit | Papel |
+|---|---|---|
+| `docs-researcher` | `texto` | Confere documentação oficial e compatibilidade da versão em uso |
+| `code-reviewer` | `codigo` | Revisa diffs, regressões e lacunas de validação |
+| `test-engineer` | `codigo` | Define expectativas independentes e verifica o aceite |
+| `security-auditor` | `dados` | Revisa defensivamente autorização, sessão e exposição de dados |
+
+1. Rode a simulação com o perfil do cliente e os kits escolhidos, por exemplo `-Kits nucleo,codigo,dados,texto`. A saída mostra a origem e o destino de cada agente.
+2. Se não houver homônimo e o destino estiver `absent`, crie a pasta de agentes dentro do projeto e copie para ela cada arquivo escolhido. Use o TOML de [agents/codex](agents/codex) em `.codex/agents` ou o Markdown de [agents/claude-code](agents/claude-code) em `.claude/agents`.
+3. Se já houver um arquivo diferente no destino, compare as duas versões e decida como preservar as adaptações do projeto antes de substituir. Uma cópia idêntica aparece como `manual_current`.
+4. Abra um chat novo no projeto e peça pelo nome o agente que quer testar. Por exemplo, peça ao `docs-researcher` para conferir uma alegação sobre uma dependência instalada.
+
+[Agentes no Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Agentes no Claude Code](https://code.claude.com/docs/en/sub-agents)
+
 ## Resolva duplicatas
 
 O plano mostra cada caminho conflitante. Para alterar perfis pessoais, primeiro confirme **qual arquivo será desligado**, **qual será seu substituto** e **quais projetos podem perder a cópia global**. Qualquer alteração requer aprovação.
@@ -43,4 +59,4 @@ No Claude Code, a cópia pessoal tem precedência sobre a de projeto. Para troca
 
 ## Preserve o hub
 
-A fonte fica neste repositório local. Um espelho privado no GitHub depende da revisão do histórico, da confirmação do proprietário e da autorização para criar o remoto e publicar. [Revisão das quatro skills](docs/revisao-fidelidade.md)
+Edite skills e agentes neste repositório e versione mudanças no Git. Use o espelho privado para recuperar o hub em outro computador. [Revisão das quatro skills](docs/revisao-fidelidade.md)

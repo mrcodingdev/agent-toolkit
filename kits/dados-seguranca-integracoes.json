@@ -6,7 +6,8 @@
   "items": [
     "cybersecurity-audit",
     "database-migrations-sql-migrations",
-    "database-optimizer"
+    "database-optimizer",
+    "security-auditor"
   ],
   "dependencies": []
 }

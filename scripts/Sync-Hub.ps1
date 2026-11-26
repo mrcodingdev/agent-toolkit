@@ -451,7 +451,10 @@ try {
         foreach ($id in $selected.Keys) {
             $item = $items[$id]
             $type = $item['type']
-            $source = Join-SafeRelative $hubRoot $item['source']
+            $sourcePath = if ($type -eq 'agent' -and $item.Contains('sources_by_adapter')) {
+                $item['sources_by_adapter'][$adapterData['id']]
+            } else { $item['source'] }
+            $source = Join-SafeRelative $hubRoot $sourcePath
             if ($type -eq 'skill') {
                 $source = Join-SafeRelative $source 'SKILL.md'
                 $destination = Join-SafeRelative $skillRoot $id
@@ -467,6 +470,13 @@ try {
                 if ($sourceFile) {
                     if ($sourceFile.PSIsContainer) { throw 'Origem deveria ser um arquivo.' }
                     $sourceStatus = 'present'
+                    if ($type -eq 'agent' -and $state['status'] -eq 'blocked_unmanaged') {
+                        $installed = Get-CheckedItem $destination
+                        if ($installed -and -not $installed.PSIsContainer -and
+                            (Get-FileHash -LiteralPath $source).Hash -eq (Get-FileHash -LiteralPath $destination).Hash) {
+                            $state = @{ status = 'manual_current'; details = @() }
+                        }
+                    }
                 }
             } catch {
                 $sourceStatus = 'blocked_inspection'

@@ -10,7 +10,9 @@
     "git-workflow-and-versioning",
     "change-impact",
     "documentation-and-adrs",
-    "progressive-agent-memory"
+    "progressive-agent-memory",
+    "code-reviewer",
+    "test-engineer"
   ],
   "dependencies": []
 }
