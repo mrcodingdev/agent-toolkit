@@ -1928,7 +1928,8 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "df22789ff926cb47a55eba18feb9d27b2cf27485717d29bd68cd69c40066f8be",
-          "SKILL.md": "c1effafc6bbae82228f419b1b599e3e184de4fdafbf767772cfc9b0459945266"
+          "references/conversao-e-medicao.md": "46b8f7674dad90f0bbb75767caf50cf303c296520ffb4ff45df313c671011ec8",
+          "SKILL.md": "78f2c3f93c83fac04fa0de9349110cf7ecdd180f70918a20afda8bfbde3bb569"
         }
       },
       "dependencies": [
