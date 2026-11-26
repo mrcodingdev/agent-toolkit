@@ -11,6 +11,8 @@ description: Defina critérios de aceite observáveis para mudanças de comporta
 
 Leia o pedido, as regras aprovadas e o código. Diferencie requisitos, comportamento demonstrado e premissas. Use perguntas sobre dados, UX, permissões e aceite para identificar decisões em aberto. Consulte o usuário quando a resposta mudar o objetivo, a regra, a direção visual, o escopo ou a autorização.
 
+Se um termo de domínio tiver mais de um sentido no pedido, no glossário ou no código, exponha a diferença com um exemplo de fronteira. Confirme a definição que determina o comportamento e reutilize-a nos critérios. Em decisões que vinculam várias camadas, registre qual contrato cada decisão estabelece e que divergência ela evita.
+
 Divida o trabalho por entregas verificáveis e explicite dependências. Use metodo-fundido quando houver coordenação entre camadas ou revisão independente. Para fluxo crítico, derive os resultados esperados antes de enviar o diff ao QA. Registre os testes realmente executados. Nunca invente aprovação de requisito, consenso, participação de revisores ou resultado de teste. Marque como pendentes as decisões e verificações em aberto.
 
 Exemplo: repetir uma requisição com a mesma chave de idempotência retorna a primeira resposta e mantém uma única operação registrada. Valide a resposta e o estado persistido em ambiente de testes.

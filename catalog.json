@@ -670,7 +670,7 @@
           "PROVENANCE.md": "16f5b322a9f2862f2abdde6725a894409ff838e992622dd4b7511fdb8acf4dd5",
           "references/frontend.md": "19808d3fc1cb4dfae6f41243a6d6119a054c012accfede434d7cbaa76f4123dd",
           "references/qa-independente.md": "877e922e4c4df7e85af270ad709cf918a4f1d4363f17310ab33c25c6bcd82784",
-          "SKILL.md": "9b9a9405b5d32cddf2f0df70f4b3a21260ff29d5c4ba34b0d9871b19a4fa762c"
+          "SKILL.md": "10ceedeac1e5f6431bc12a40881f7071988f7880ab1d0275151a89af431df0dc"
         }
       },
       "dependencies": [
@@ -776,7 +776,7 @@
         "variant_status": "divergent",
         "imported_files_sha256": {
           "PROVENANCE.md": "488525fe5d481c9a05099cf92f82df6293e254cbb3a062b6b7873000e5829f65",
-          "SKILL.md": "265f827c2c2d98c4f274b71a76e124003c6b1b68221bbc917bb8df9ae9741913"
+          "SKILL.md": "a47c48fdf17009c422d889b4befffa4ff4f75cd34c18dfc22d8274b2794df689"
         }
       },
       "dependencies": [
@@ -1376,7 +1376,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "5e0c8df5d722927b53f02e47a30723e04872891d9d9e0a894971cf88667f483e",
-          "SKILL.md": "f95716903846906799272eb13576b8f6d145658308588b451f51e77d8c927a56"
+          "SKILL.md": "c1e995cc40bb0623c816c6c974cad89ba12fe5a6762c24b78db877f88c02efda"
         }
       },
       "dependencies": [
@@ -1677,7 +1677,7 @@
           "LICENSE": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
           "PROVENANCE.md": "73faa92cb502627a9cbf7aa58f5f25307f9b5e8eb119db278223dbe8be975480",
           "references/accessibility-checklist.md": "61c759d94d52296231f5f310b92b401f56c44e4430dc3cc95ebac5d7b1d5ffac",
-          "SKILL.md": "af74eb935158daf9d82ef0d3b024200cc3d77152ac89a6b08b5e1d551428a009"
+          "SKILL.md": "458c76e0adc6ad5bdd900bf4376a1b187d1ea74b3316c31d4a2d0162380cb05a"
         }
       },
       "dependencies": [
@@ -1753,7 +1753,7 @@
           "references/semantic-tokens.md": "97e16d8061bbc22e82b51966a7015e3fc990932902e4647843506669a1cdebcc",
           "references/states-and-variants.md": "8dacb95d57d4bb37d8a99cc55515ff26da272056f837d29abc74aedcaa3ba104",
           "references/tailwind-integration.md": "6d01092db1479dbd2060567b4232bb2b4bc16e89730ab07e1f87a3e7f5c406b9",
-          "references/token-architecture.md": "925f4049c4c4313d9fd5df98cdfd52004112aca49fba1664ad85e76bc9dce4d3",
+          "references/token-architecture.md": "7b8cfa9828fc87016984f1161e9f09031cc52febedf077de92415101130d3636",
           "scripts/embed-tokens.cjs": "23a9ce214e3c0d2fb4c5442b3bf1222c66721f7988a181ab29dcb549a5e5f511",
           "scripts/fetch-background.py": "cecedad0a9054e6e65f31ab7ba7d07eb6af2179e237c5632bc962dad69fd6d66",
           "scripts/generate-slide.py": "0463c98efea54870816925015fe5819e42a29aaba57408c2c38bacb33e2605b9",
@@ -1884,7 +1884,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "df22789ff926cb47a55eba18feb9d27b2cf27485717d29bd68cd69c40066f8be",
-          "SKILL.md": "1458859c543aca90fe29889ee553683fe33ba04de7468cbc3b7d2795d161cef9"
+          "SKILL.md": "c1effafc6bbae82228f419b1b599e3e184de4fdafbf767772cfc9b0459945266"
         }
       },
       "dependencies": [
@@ -2007,7 +2007,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "c55bdf9551629b20543975b0d657d53e383ae0635a7c640c67521e7b9778e666",
-          "SKILL.md": "d0bec0ac4ba48d819c3edaea57c36dcc1949c7fcb5b7c82a24adf6678da34cba"
+          "SKILL.md": "fbc32f9efe6d65e23bad667058df7074375eea882c2d0e35eb7171dc36614037"
         }
       },
       "dependencies": [],
@@ -2043,7 +2043,7 @@
         "variant_status": "one-content-observed",
         "imported_files_sha256": {
           "PROVENANCE.md": "6fc4e12ddec1b847d1a22bd860439800b5c1bc201623591b53584eb4d7b45fed",
-          "SKILL.md": "3e10f94faf151f4ae0eed8eecaa42dbba2b2ab344aad2f33f93f6a8754b67f10"
+          "SKILL.md": "9965998159e23e28556ec34bfc72c4e88e6b1ce540704493b8284d9ac49aebbd"
         }
       },
       "dependencies": [],
@@ -2247,8 +2247,8 @@
         "imported_files_sha256": {
           "LICENSE": "7e282402a5a6db33995fe638bb3fe79013f9884d8f7d15a42e481c1e86aadda1",
           "NOTICE": "3a4715b268e148a8e9566f5e835f766f5c95c3da4d6e5ddd908806a258a2f07b",
-          "PROVENANCE.md": "59a7e3c7f41661a7ca97c42c549f630a8fadef8d5479a660e1388f8488a02c03",
-          "SKILL.md": "0d53192751d5770984f16f3c34f9923377651555c667150d7f96e16e8c9757b3"
+          "PROVENANCE.md": "b696ad0317ca993375eae48ffaefbb1721cdac156cdc84f01d970947c1e77218",
+          "SKILL.md": "78af3e792de3c4fea1a8a37cefd39d77a01d9a5ca42cd376122ffd3c4225d68e"
         }
       },
       "dependencies": [

@@ -17,6 +17,10 @@ Three-layer token system for scalable, themeable design systems.
 └─────────────────────────────────────────┘
 ```
 
+## Escopo das exceções
+
+Se uma tela precisar de um valor excepcional, registre a razão, restrinja a aplicação ao componente ou à tela e indique qual valor global continua valendo no restante do produto. Antes de publicar, confira a tela alterada e outra que usa o mesmo token para detectar vazamento da exceção.
+
 ## Why Three Layers?
 
 | Layer | Purpose | When to Change |

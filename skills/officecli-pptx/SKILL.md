@@ -39,6 +39,10 @@ If in doubt, `view text` after writing and compare character-for-character.
 
 **Incremental execution.** One command → check exit code → continue. A 50-command script that fails at command 3 cascades silently. After any structural op (new slide, chart, animation, connector) run `get` before stacking more.
 
+## Decks a partir de material de origem
+
+Antes de montar um deck baseado em relatório, briefing ou pesquisa, faça um roteiro curto com a mensagem de cada slide e a origem das afirmações e dos números. Leve a referência para o rodapé ou as notas conforme o uso. Confira unidade, período e denominador contra a fonte. Preserve ressalvas que mudam a interpretação. Quando o gráfico ou a tabela precisar ser atualizado pelo destinatário, confira no PPTX se os dados ou células continuam editáveis.
+
 ## Requirements for Outputs
 
 These are the deliverable standards every deck MUST meet. Violating any one = not done, regardless of content quality.

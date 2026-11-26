@@ -117,6 +117,8 @@ Global store (Zustand, Redux)    → Complex client state shared app-wide
 
 ## Design System Adherence
 
+For a new surface or a redesign, identify its primary purpose before changing the layout. For an operational screen, favor fast task completion, stable controls and useful states. For a public landing page, make the decision and next action easy to understand. For documentation, prioritize reading and navigation. In a refinement, keep the existing design system and flows within the approved scope.
+
 ### Avoid the AI Aesthetic
 
 AI-generated UI has recognizable patterns. Avoid all of them:
