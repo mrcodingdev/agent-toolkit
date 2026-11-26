@@ -1,0 +1,10 @@
+{
+  "id": "mapas-e-diagramas",
+  "purpose": "Criar diagramas técnicos interativos verificáveis.",
+  "when_to_use": "Arquitetura, fluxos, sequências, esquemas ou explicações visuais com base no código.",
+  "activation": "on-demand",
+  "items": [
+    "archify"
+  ],
+  "dependencies": []
+}
