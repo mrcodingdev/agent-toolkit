@@ -1,6 +1,6 @@
 # agent-toolkit
 
-Hub privado com [27 skills e quatro agentes opcionais](catalog.json) para Codex e Claude Code. São 26 em sete kits e uma opção de n8n no contexto MrStock.
+Hub privado com [28 skills e quatro agentes opcionais](catalog.json) para Codex e Claude Code. São 27 em oito kits e uma opção de n8n no contexto MrStock.
 
 ## Instale ou atualize em um projeto
 
@@ -31,8 +31,11 @@ Os perfis padrão selecionam o Núcleo. `-Kits` substitui a lista do perfil para
 | `texto` | Edição e pesquisa |
 | `documentos` | Word, PowerPoint, Excel e dashboards com o executável OfficeCLI |
 | `mapas-e-diagramas` | Diagramas técnicos interativos com Archify |
+| `video` | Vídeos locais em MP4 com HyperFrames |
 
 O Archify requer Node.js 18+ e usa Chrome, Chromium ou Edge para a checagem visual. Se quiser manter o Núcleo, selecione `-Kits nucleo,mapas-e-diagramas`. Use apenas `-Kits mapas-e-diagramas` para selecionar só o Archify.
+
+Para vídeo, use `-Kits video` ou `-Kits nucleo,video`. O kit fornece o roteiro de trabalho. O projeto precisa de Node.js 22+, HyperFrames, Chrome ou Chromium, FFmpeg e FFprobe para renderizar. [Avaliação das ferramentas](docs/avaliacao-capacidades.md)
 
 O n8n só entra no plano com um perfil MrStock e `-IncludeContextItems`. URLs e identificadores operacionais ficam fora do hub.
 

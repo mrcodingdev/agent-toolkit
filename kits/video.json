@@ -1,0 +1,10 @@
+{
+  "id": "video",
+  "purpose": "Produzir vídeos locais editáveis na origem e exportá-los em MP4.",
+  "when_to_use": "Demonstração de produto, vídeo curto ou motion graphics com HTML.",
+  "activation": "on-demand",
+  "items": [
+    "video-hyperframes"
+  ],
+  "dependencies": []
+}

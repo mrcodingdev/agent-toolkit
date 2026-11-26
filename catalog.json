@@ -4,6 +4,50 @@
   "mode": "dry-run",
   "items": [
     {
+      "id": "video-hyperframes",
+      "type": "skill",
+      "state": "imported",
+      "description": "Crie e valide vídeos locais em MP4 com composições HTML do HyperFrames. Use para apresentações curtas de produto, demonstrações e motion graphics em vídeo.",
+      "source": "skills/video-hyperframes",
+      "provenance": {
+        "upstream_repository": "https://github.com/heygen-com/hyperframes",
+        "upstream_commit": "7dfe2c2d508ca461f5047057bb01775223370b8c",
+        "package_version": "0.9.98",
+        "license": "Redação própria no hub. CLI upstream Apache-2.0.",
+        "evidence": "Orientação do hub a partir da documentação e do teste local do CLI.",
+        "resolution": "adapted-for-hub",
+        "imported_files_sha256": {
+          "SKILL.md": "f855f3affc5beec8de3dde03402a7fc903f4007725e7a14999ee122aee11320a"
+        }
+      },
+      "dependencies": [
+        {
+          "kind": "tool",
+          "id": "node",
+          "mode": "required",
+          "note": "Node.js 22+ e npm."
+        },
+        {
+          "kind": "tool",
+          "id": "hyperframes-cli",
+          "mode": "required",
+          "note": "CLI local. Versão validada 0.9.98."
+        },
+        {
+          "kind": "tool",
+          "id": "chromium",
+          "mode": "required",
+          "note": "Chrome ou Chromium para compilação visual e captura de quadros."
+        },
+        {
+          "kind": "tool",
+          "id": "ffmpeg",
+          "mode": "required",
+          "note": "FFmpeg e FFprobe para renderizar e verificar vídeo."
+        }
+      ]
+    },
+    {
       "id": "archify",
       "type": "skill",
       "state": "imported",
